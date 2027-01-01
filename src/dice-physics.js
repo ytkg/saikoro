@@ -25,16 +25,58 @@ export function throwMotion(random = Math.random) {
   const heading = 2*Math.PI*random();
   const vertical = (random()-.5)*1.2;
   const horizontal = Math.sqrt(1-vertical*vertical);
-  const speed = 32+9*random();
+  const speed = 38+10*random();
   return {
     position: [.96+random()*.015, 1.55, .96+random()*.015],
-    velocity: [-5.8-random()*1.6, 2.7+random()*.9, -5.8-random()*1.6],
+    velocity: [-6.8-random()*1.7, 3.0+random()*.9, -6.8-random()*1.7],
     angularVelocity: [Math.cos(heading)*horizontal*speed, vertical*speed, Math.sin(heading)*horizontal*speed]
   };
 }
 
 const values = [3, 4, 1, 6, 2, 5];
 const normals = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+const STEP = 1 / 120;
+const MAX_STEPS = 600;
+export function simulateThrow(random = Math.random) {
+  const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.82, 0), allowSleep: true });
+  world.defaultContactMaterial.friction = .42;
+  world.defaultContactMaterial.restitution = .53;
+  const floor = new CANNON.Body({mass: 0, shape: new CANNON.Plane()});
+  floor.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
+  world.addBody(floor);
+  // A single circular boundary avoids overlap with polygonal walls at the rim on launch.
+  const half = CUBE_SIZE / 2;
+  const body = new CANNON.Body({mass: 1, shape: new CANNON.Box(new CANNON.Vec3(half, half, half)), linearDamping: .08, angularDamping: .10, allowSleep: true, sleepSpeedLimit: .13, sleepTimeLimit: .25});
+  const motion = throwMotion(random);
+  body.position.set(...motion.position);
+  const a = random(), b = 2 * Math.PI * random(), c = 2 * Math.PI * random();
+  body.quaternion.set(Math.sqrt(1-a)*Math.sin(b), Math.sqrt(1-a)*Math.cos(b), Math.sqrt(a)*Math.sin(c), Math.sqrt(a)*Math.cos(c));
+  body.velocity.set(...motion.velocity); body.angularVelocity.set(...motion.angularVelocity);
+  world.addBody(body);
+  const pose = () => [body.position.x, body.position.y, body.position.z, body.quaternion.x, body.quaternion.y, body.quaternion.z, body.quaternion.w];
+  const frames = [pose()];
+  for (let i = 0; i < MAX_STEPS; i++) {
+    world.step(STEP);
+    keepDieInBowl(body);
+    frames.push(pose());
+    if (i > 110 && body.sleepState === CANNON.Body.SLEEPING) break;
+  }
+  let index = 0, best = -1;
+  normals.forEach((v, i) => {
+    const n = body.quaternion.vmult(new CANNON.Vec3(...v));
+    if (n.y > best) { best = n.y; index = i; }
+  });
+  // Settle to the actual nearest upward face if a roll exceeded the simulation time budget.
+  const normal = body.quaternion.vmult(new CANNON.Vec3(...normals[index]));
+  const correction = new CANNON.Quaternion();
+  correction.setFromVectors(normal, new CANNON.Vec3(0,1,0));
+  correction.mult(body.quaternion, body.quaternion);
+  body.position.y = half;
+  keepDieInBowl(body);
+  frames.push(pose());
+  const duration = Math.max(1000, Math.min(2300, (frames.length - 1) * STEP * 1000 / 1.9));
+  return {frames, value: values[index], duration};
+}
 const spots = [[.25,.25],[.75,.25],[.25,.5],[.75,.5],[.25,.75],[.75,.75],[.5,.5]];
 const pips = [[6],[0,5],[0,6,5],[0,1,4,5],[0,1,4,5,6],[0,1,2,3,4,5]];
 function diceTexture(number) {
@@ -58,7 +100,7 @@ function diceTexture(number) {
 }
 export function createDiceRoller(container) {
   const renderer = new THREE.WebGLRenderer({antialias:true, alpha:false});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.35));
   const width = Math.max(240, Math.round(container.getBoundingClientRect().width || 320));
   renderer.setSize(width,width);
   renderer.setClearColor(0xf7f5ed);
@@ -78,7 +120,7 @@ export function createDiceRoller(container) {
   scene.add(new THREE.HemisphereLight(0xfff6e8,0x748c8b,1.55));
   const light = new THREE.DirectionalLight(0xfff2de,1.8);
   light.position.set(-2,8,-3); light.castShadow=true;
-  light.shadow.mapSize.set(1024,1024);
+  light.shadow.mapSize.set(768,768);
   light.shadow.camera.left=-3;light.shadow.camera.right=3;light.shadow.camera.top=3;light.shadow.camera.bottom=-3;
   light.shadow.normalBias=.015;light.shadow.bias=-.0002;light.shadow.radius=4;
   scene.add(light);
@@ -108,79 +150,51 @@ export function createDiceRoller(container) {
   const die = new THREE.Mesh(new RoundedBoxGeometry(cubeSize,cubeSize,cubeSize,4,.08),mat);
   die.castShadow=true;die.receiveShadow=true;scene.add(die);
 
-  const world=new CANNON.World({gravity:new CANNON.Vec3(0,-9.82,0),allowSleep:true});
-  world.broadphase=new CANNON.SAPBroadphase(world);
-  world.defaultContactMaterial.friction=.42;
-  world.defaultContactMaterial.restitution=.53;
-  const base=new CANNON.Body({mass:0,shape:new CANNON.Plane()});
-  base.quaternion.setFromEuler(-Math.PI/2,0,0);world.addBody(base);
-  // Radial collision walls approximate the circular interior (visual ceramic profile is separate).
-  for(let i=0;i<36;i++){
-    const angle=2*Math.PI*i/36;
-    const wall=new CANNON.Body({mass:0,shape:new CANNON.Box(new CANNON.Vec3(.23,1.8,.13))});
-    wall.position.set(1.99*Math.sin(angle),1.2,1.99*Math.cos(angle));
-    wall.quaternion.setFromEuler(0,angle,0);world.addBody(wall);
+  let frame = null, timeout = null, resolveRoll = null;
+  const a = new THREE.Quaternion(), b = new THREE.Quaternion();
+  function render(pose) {
+    die.position.set(pose[0], pose[1], pose[2]);
+    die.quaternion.set(pose[3], pose[4], pose[5], pose[6]);
+    renderer.render(scene, camera);
   }
-  const body=new CANNON.Body({mass:1,shape:new CANNON.Box(new CANNON.Vec3(cubeSize/2,cubeSize/2,cubeSize/2)),linearDamping:.08,angularDamping:.10,allowSleep:true,sleepSpeedLimit:.13,sleepTimeLimit:.25});
-  world.addBody(body);
-  world.addEventListener("postStep",()=>keepDieInBowl(body));
-  let frame=null, timeout=null, launchTimer=null, resolveRoll=null;
-  const sync=()=>{keepDieInBowl(body);die.position.copy(body.position);die.quaternion.copy(body.quaternion);renderer.render(scene,camera)};
-  function cancel(){if(frame!==null)cancelAnimationFrame(frame);clearTimeout(timeout);clearTimeout(launchTimer);frame=null;if(resolveRoll){resolveRoll(null);resolveRoll=null}}
-  const topFace=()=>{
-    let best=-1,index=0;
-    normals.forEach((v,i)=>{const vec=body.quaternion.vmult(new CANNON.Vec3(...v));if(vec.y>best){best=vec.y;index=i}});
-    return {index,best};
-  };
-  function stop() {
-    if(frame!==null) cancelAnimationFrame(frame);clearTimeout(timeout);
-    const {index,best}=topFace();
-    // On unusually slow rolls, settle to the closest upward face without changing the outcome.
-    if(best<.999){
-      const normal=body.quaternion.vmult(new CANNON.Vec3(...normals[index]));
-      const correction=new CANNON.Quaternion();
-      correction.setFromVectors(normal,new CANNON.Vec3(0,1,0));
-      correction.mult(body.quaternion,body.quaternion);
-    }
-    keepDieInBowl(body);
-    body.position.y=cubeSize/2;
-    body.velocity.setZero();body.angularVelocity.setZero();body.sleep();
-    sync();frame=null;
-    const resolve=resolveRoll;resolveRoll=null;resolve?.(values[index]);
+  function cancel() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    clearTimeout(timeout); frame = null;
+    if (resolveRoll) { resolveRoll(null); resolveRoll = null; }
   }
-  function prepare(){
+  function prepare() {
     cancel();
-    body.position.set(.97,cubeSize/2,.97);
-    body.quaternion.set(0,0,0,1);
-    body.velocity.setZero();body.angularVelocity.setZero();body.sleep();
-    sync();
+    render([.97, CUBE_SIZE / 2, .97, 0,0,0,1]);
   }
-  function roll(){
+  function roll() {
     cancel();
-    body.wakeUp();
-    const motion=throwMotion();
-    body.position.set(...motion.position);
-    // A uniformly random unit quaternion gives all six initial faces equal opportunity.
-    const a=Math.random(), b=2*Math.PI*Math.random(), c=2*Math.PI*Math.random();
-    body.quaternion.set(Math.sqrt(1-a)*Math.sin(b),Math.sqrt(1-a)*Math.cos(b),Math.sqrt(a)*Math.sin(c),Math.sqrt(a)*Math.cos(c));
-    body.velocity.set(...motion.velocity);
-    body.angularVelocity.set(...motion.angularVelocity);
-    sync();
-    return new Promise(resolve=>{
-      resolveRoll=resolve;
-      let started, last;
-      function tick(now){
-        world.step(1/60,Math.min((now-last)/1000,.1),5);last=now;
-        sync();
-        if((now-started>900 && body.sleepState===CANNON.Body.SLEEPING) || now-started>5200){stop();return}
-        frame=requestAnimationFrame(tick);
+    const {frames, value, duration} = simulateThrow();
+    render(frames[0]);
+    return new Promise(resolve => {
+      resolveRoll = resolve;
+      const started = performance.now();
+      function finish() {
+        if (!resolveRoll) return;
+        if (frame !== null) cancelAnimationFrame(frame);
+        clearTimeout(timeout); frame = null;
+        render(frames.at(-1));
+        const done = resolveRoll; resolveRoll = null; done(value);
       }
-      // A visible wind-up makes the lower-right throw readable even on fast displays.
-      launchTimer=setTimeout(()=>{
-        started=last=performance.now();
-        frame=requestAnimationFrame(tick);
-        timeout=setTimeout(stop,5300);
-      },220);
+      // Physics uses fixed steps; wall-clock playback never slows down on a low-frame-rate phone.
+      function tick(now) {
+        const progress = Math.max(0, Math.min(1, (now - started) / duration));
+        if (progress >= 1) { finish(); return; }
+        const offset = progress * (frames.length - 1);
+        const i = Math.floor(offset), amount = offset - i;
+        const from = frames[i], to = frames[Math.min(i + 1, frames.length - 1)];
+        die.position.set(from[0] + (to[0]-from[0])*amount, from[1] + (to[1]-from[1])*amount, from[2] + (to[2]-from[2])*amount);
+        a.set(from[3],from[4],from[5],from[6]); b.set(to[3],to[4],to[5],to[6]);
+        die.quaternion.copy(a).slerp(b, amount);
+        renderer.render(scene,camera);
+        frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+      timeout = setTimeout(finish, duration + 300);
     });
   }
   return {prepare,roll,cancel};

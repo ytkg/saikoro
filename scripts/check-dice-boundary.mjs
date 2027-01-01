@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {CUBE_SIZE,BOWL_INNER_RADIUS,MAX_CENTER_RADIUS,keepDieInBowl,throwMotion} from "../src/dice-physics.js";
+import {CUBE_SIZE,BOWL_INNER_RADIUS,MAX_CENTER_RADIUS,keepDieInBowl,throwMotion,simulateThrow} from "../src/dice-physics.js";
 
 // The maximum projected corner radius, at any orientation, is bounded by the cube's half-diagonal.
 assert.ok(MAX_CENTER_RADIUS + Math.sqrt(3)*CUBE_SIZE/2 < BOWL_INNER_RADIUS);
@@ -23,3 +23,23 @@ for(let i=0;i<1000;i++){
   assert.ok(Math.hypot(angularVelocity[0],angularVelocity[2]) >= 25.5);
 }
 console.log("1000 throws: start lower right, travel inward and tumble strongly.");
+
+const faceCounts=Array(6).fill(0);
+let maxMillis=0, minTravel=Infinity;
+for(let seed=1;seed<=36;seed++){
+  let state=seed*12345;
+  const random=()=>{state=(state*16807)%2147483647;return (state-1)/2147483646};
+  const start=performance.now();
+  const sim=simulateThrow(random);
+  maxMillis=Math.max(maxMillis,performance.now()-start);
+  assert.ok(sim.value>=1 && sim.value<=6);
+  faceCounts[sim.value-1]++;
+  assert.ok(sim.duration<=2300);
+  const first=sim.frames[0];
+  const travel=Math.max(...sim.frames.slice(0,30).map(f=>Math.hypot(f[0]-first[0],f[2]-first[2])));
+  minTravel=Math.min(minTravel,travel);
+  assert.ok(travel>1.9,"must visibly travel inward within the first quarter-second of simulation");
+  assert.ok(sim.frames.every(f=>Math.hypot(f[0],f[2])<=MAX_CENTER_RADIUS+1e-8));
+}
+assert.ok(faceCounts.every(n=>n>0));
+console.log("36 physical rolls: all six faces present; minimum initial travel",minTravel.toFixed(2),"units; slowest simulation",maxMillis.toFixed(1),"ms; counts",faceCounts);
