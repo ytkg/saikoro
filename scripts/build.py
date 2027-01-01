@@ -1,4 +1,4 @@
-"""Build the small, dependency-free station guide."""
+"""Build the static station guide."""
 import html
 import hashlib
 import json
@@ -28,7 +28,7 @@ def page(title, body):
 </style>
 </head>
 <body>
-<header class="site-header"><div class="wrap"><a href="index.html" class="brand"><span class="brand-die" aria-hidden="true">⚄</span> サイコロ途中下車の旅</a><span class="line-label">西武新宿線</span></div></header>
+<header class="site-header"><div class="wrap"><a href="index.html" class="brand"><span class="brand-die" aria-hidden="true">⚄</span> サイコロ途中下車の旅</a><span class="line-label" aria-label="西武新宿線">SS <span>西武新宿線</span></span></div></header>
 <main class="wrap">{body}</main>
 <footer class="site-footer wrap">掲載情報の確認日：2027年1月1日。営業日・料金は訪問前に確認してください。</footer>
 <script>
@@ -44,21 +44,22 @@ for i, s in enumerate(STATIONS, 1):
     photo = s["photo"]
     station = esc(s["name"])
     cards = "".join(f'<li class="shop"><span class="die" aria-label="サイコロの目 {j}">{j}</span><div><h3>{esc(p["name"])}</h3><p>{esc(p["detail"])}</p></div></li>' for j,p in enumerate(s["pubs"],1))
-    links.append(f"""<li><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>{i:02d}</strong></span><span class="station-name">{station}<small>駅</small></span><span class="chevron" aria-hidden="true">›</span></summary>
+    links.append(f"""<li data-station-search="{station}駅 SS{i:02d} {i:02d}"><details class="station-card" name="station">
+<summary class="station"><span class="station-code">SS <strong>{i:02d}</strong></span><span class="station-name">{station}<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/{s['id']}.jpg" alt="{station}駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：{esc(photo['author'])} / <a href="{esc(photo['licenseUrl'])}">{esc(photo['license'])}</a> · <a href="{esc(photo['source'])}">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="{station}">サイコロを振る</button></div>
 <ol class="shops">{cards}</ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li>""")
 
-home = f"""<section class="hero"><p class="eyebrow">SEIBU SHINJUKU LINE</p><h1>サイコロ途中下車の旅</h1><p>サイコロで行き先とお店を決めよう。</p><div class="stats"><span><b>29</b>駅</span><span><b>174</b>軒</span></div></section>
-<section class="journey"><h2>旅のサイコロ</h2><div class="journey-actions"><button class="roll journey-roll" type="button" data-mode="direction"><span>電車に乗る前</span><strong>上り・下り</strong><small>奇数：上り　偶数：下り</small></button><button class="roll journey-roll" type="button" data-mode="stop"><span>電車に乗っている時</span><strong>降りる・通過</strong><small>奇数：降りる　偶数：通過</small></button></div></section>
-<section aria-labelledby="station-list"><div class="section-head"><h2 id="station-list">駅一覧</h2><span>西武新宿 → 本川越</span></div><ol class="stations">{''.join(links)}</ol></section>"""
+home = f"""<section class="hero" aria-labelledby="route-title"><p class="eyebrow"><span class="route-pill">SS</span> SEIBU SHINJUKU LINE</p><h1 id="route-title">西武新宿線</h1><p>次の駅も、次の一杯もサイコロで。</p><div class="route-strip"><span>西武新宿</span><span class="route-rail" aria-hidden="true"></span><span>本川越</span></div><div class="stats"><span><b>29</b> 駅</span><span><b>174</b> 軒</span></div></section>
+<section class="journey" aria-labelledby="journey-title"><div class="section-head"><h2 id="journey-title">旅のサイコロ</h2></div><div class="journey-actions"><button class="roll journey-roll" type="button" data-mode="direction"><span class="step-label"><span class="step-number">01</span> 電車に乗る前</span><strong>上り・下り</strong><span class="roll-cta">振る <span aria-hidden="true">⚄</span></span><small>奇数：上り　偶数：下り</small></button><button class="roll journey-roll" type="button" data-mode="stop"><span class="step-label"><span class="step-number">02</span> 乗車中</span><strong>降りる・通過</strong><span class="roll-cta">振る <span aria-hidden="true">⚄</span></span><small>奇数：降りる　偶数：通過</small></button></div><p class="journey-guide"><b>03</b> 降りたら駅名を開いて、飲み屋を決めよう。</p></section>
+<section aria-labelledby="station-list"><div class="section-head station-section"><h2 id="station-list">駅一覧</h2><span id="station-count" aria-live="polite">29駅</span></div><label class="search-row"><span aria-hidden="true" class="search-icon">⌕</span><input id="station-search" type="search" autocomplete="off" placeholder="駅名・駅番号で検索" aria-label="駅名・駅番号で検索"></label><p id="station-empty" hidden>該当する駅がありません。</p><ol class="stations">{''.join(links)}</ol></section>"""
+
 
 # A single modal is reused for all three dice rolls.
 modal = """<dialog id="dice-dialog" aria-labelledby="dice-title">
-<div class="dice-dialog-head"><h2 id="dice-title">サイコロ</h2><button type="button" id="close-dialog" aria-label="閉じる" autofocus>×</button></div>
+<div class="dice-dialog-head"><h2 id="dice-title" tabindex="-1">サイコロ</h2><button type="button" id="close-dialog" aria-label="閉じる">×</button></div>
 <p id="dice-rule" class="dice-rule"></p>
 <div class="bowl-art" aria-hidden="true">
 <div id="dice-scene" hidden></div>
@@ -84,8 +85,8 @@ modal = """<dialog id="dice-dialog" aria-labelledby="dice-title">
 <circle data-pip="6" cx="171" cy="171" r="7"/>
 </g>
 </svg></div>
-<p id="dice-result" class="dice-result" aria-live="polite">サイコロを振っています…</p>
-<button type="button" id="reroll">もう一度振る</button>
+<p id="dice-result" class="dice-result" aria-live="polite">「振る」を押して決めよう。</p>
+<button type="button" id="reroll">振る</button>
 </dialog>"""
 DOCS.mkdir(exist_ok=True)
 (DOCS / "index.html").write_text(page("西武新宿線｜サイコロ途中下車の旅", home + modal))

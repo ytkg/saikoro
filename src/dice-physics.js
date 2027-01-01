@@ -15,8 +15,8 @@ export function keepDieInBowl(body) {
   body.position.z = nz * MAX_CENTER_RADIUS;
   const outward = body.velocity.x * nx + body.velocity.z * nz;
   if (outward > 0) {
-    body.velocity.x -= 1.35 * outward * nx;
-    body.velocity.z -= 1.35 * outward * nz;
+    body.velocity.x -= 1.60 * outward * nx;
+    body.velocity.z -= 1.60 * outward * nz;
   }
   body.aabbNeedsUpdate = true;
 }
@@ -25,10 +25,10 @@ export function throwMotion(random = Math.random) {
   const heading = 2*Math.PI*random();
   const vertical = (random()-.5)*1.2;
   const horizontal = Math.sqrt(1-vertical*vertical);
-  const speed = 20+7*random();
+  const speed = 32+9*random();
   return {
-    position: [.89+random()*.04, 1.45, .89+random()*.04],
-    velocity: [-3.5-random()*1.1, 1.8+random()*.7, -3.5-random()*1.1],
+    position: [.96+random()*.015, 1.55, .96+random()*.015],
+    velocity: [-5.8-random()*1.6, 2.7+random()*.9, -5.8-random()*1.6],
     angularVelocity: [Math.cos(heading)*horizontal*speed, vertical*speed, Math.sin(heading)*horizontal*speed]
   };
 }
@@ -111,7 +111,7 @@ export function createDiceRoller(container) {
   const world=new CANNON.World({gravity:new CANNON.Vec3(0,-9.82,0),allowSleep:true});
   world.broadphase=new CANNON.SAPBroadphase(world);
   world.defaultContactMaterial.friction=.42;
-  world.defaultContactMaterial.restitution=.34;
+  world.defaultContactMaterial.restitution=.53;
   const base=new CANNON.Body({mass:0,shape:new CANNON.Plane()});
   base.quaternion.setFromEuler(-Math.PI/2,0,0);world.addBody(base);
   // Radial collision walls approximate the circular interior (visual ceramic profile is separate).
@@ -121,12 +121,12 @@ export function createDiceRoller(container) {
     wall.position.set(1.99*Math.sin(angle),1.2,1.99*Math.cos(angle));
     wall.quaternion.setFromEuler(0,angle,0);world.addBody(wall);
   }
-  const body=new CANNON.Body({mass:1,shape:new CANNON.Box(new CANNON.Vec3(cubeSize/2,cubeSize/2,cubeSize/2)),linearDamping:.10,angularDamping:.14,allowSleep:true,sleepSpeedLimit:.13,sleepTimeLimit:.25});
+  const body=new CANNON.Body({mass:1,shape:new CANNON.Box(new CANNON.Vec3(cubeSize/2,cubeSize/2,cubeSize/2)),linearDamping:.08,angularDamping:.10,allowSleep:true,sleepSpeedLimit:.13,sleepTimeLimit:.25});
   world.addBody(body);
   world.addEventListener("postStep",()=>keepDieInBowl(body));
-  let frame=null, timeout=null, resolveRoll=null;
+  let frame=null, timeout=null, launchTimer=null, resolveRoll=null;
   const sync=()=>{keepDieInBowl(body);die.position.copy(body.position);die.quaternion.copy(body.quaternion);renderer.render(scene,camera)};
-  function cancel(){if(frame!==null)cancelAnimationFrame(frame);clearTimeout(timeout);frame=null;if(resolveRoll){resolveRoll(null);resolveRoll=null}}
+  function cancel(){if(frame!==null)cancelAnimationFrame(frame);clearTimeout(timeout);clearTimeout(launchTimer);frame=null;if(resolveRoll){resolveRoll(null);resolveRoll=null}}
   const topFace=()=>{
     let best=-1,index=0;
     normals.forEach((v,i)=>{const vec=body.quaternion.vmult(new CANNON.Vec3(...v));if(vec.y>best){best=vec.y;index=i}});
@@ -148,6 +148,13 @@ export function createDiceRoller(container) {
     sync();frame=null;
     const resolve=resolveRoll;resolveRoll=null;resolve?.(values[index]);
   }
+  function prepare(){
+    cancel();
+    body.position.set(.97,cubeSize/2,.97);
+    body.quaternion.set(0,0,0,1);
+    body.velocity.setZero();body.angularVelocity.setZero();body.sleep();
+    sync();
+  }
   function roll(){
     cancel();
     body.wakeUp();
@@ -158,19 +165,23 @@ export function createDiceRoller(container) {
     body.quaternion.set(Math.sqrt(1-a)*Math.sin(b),Math.sqrt(1-a)*Math.cos(b),Math.sqrt(a)*Math.sin(c),Math.sqrt(a)*Math.cos(c));
     body.velocity.set(...motion.velocity);
     body.angularVelocity.set(...motion.angularVelocity);
-    const started=performance.now();
-    let last=started;
+    sync();
     return new Promise(resolve=>{
       resolveRoll=resolve;
+      let started, last;
       function tick(now){
         world.step(1/60,Math.min((now-last)/1000,.1),5);last=now;
         sync();
         if((now-started>900 && body.sleepState===CANNON.Body.SLEEPING) || now-started>5200){stop();return}
         frame=requestAnimationFrame(tick);
       }
-      frame=requestAnimationFrame(tick);
-      timeout=setTimeout(stop,5300);
+      // A visible wind-up makes the lower-right throw readable even on fast displays.
+      launchTimer=setTimeout(()=>{
+        started=last=performance.now();
+        frame=requestAnimationFrame(tick);
+        timeout=setTimeout(stop,5300);
+      },220);
     });
   }
-  return {roll,cancel};
+  return {prepare,roll,cancel};
 }

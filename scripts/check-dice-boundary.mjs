@@ -19,7 +19,7 @@ for(let i=0;i<1000;i++){
   assert.ok(position[0] > 0 && position[2] > 0);
   assert.ok(Math.hypot(position[0],position[2]) < MAX_CENTER_RADIUS);
   assert.ok(velocity[0] < 0 && velocity[2] < 0);
-  assert.ok(Math.hypot(velocity[0],velocity[2]) >= 4.9);
-  assert.ok(Math.hypot(angularVelocity[0],angularVelocity[2]) >= 16);
+  assert.ok(Math.hypot(velocity[0],velocity[2]) >= 8.2);
+  assert.ok(Math.hypot(angularVelocity[0],angularVelocity[2]) >= 25.5);
 }
 console.log("1000 throws: start lower right, travel inward and tumble strongly.");
