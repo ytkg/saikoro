@@ -5,14 +5,22 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 export const CUBE_SIZE = .96;
 export const BOWL_INNER_RADIUS = 2.27;
 export const MAX_CENTER_RADIUS = 1.40;
+export const CAMERA_HEIGHT = 15;
+export const RIM_HEIGHT = 1.27;
+export const VISIBLE_RIM_RADIUS = 2.40;
+const CORNER_RADIUS = Math.sqrt(3) * CUBE_SIZE / 2;
+export function radiusAtHeight(y) {
+  return Math.max(.2, Math.min(MAX_CENTER_RADIUS, VISIBLE_RIM_RADIUS * (CAMERA_HEIGHT - y - CORNER_RADIUS) / (CAMERA_HEIGHT - RIM_HEIGHT) - CORNER_RADIUS));
+}
 
 // Keep the entire rotating cube inside the inner rim, including its farthest corner.
 export function keepDieInBowl(body) {
   const radius = Math.hypot(body.position.x, body.position.z);
-  if (radius <= MAX_CENTER_RADIUS) return;
+  const limit = radiusAtHeight(body.position.y);
+  if (radius <= limit) return;
   const nx = body.position.x / radius, nz = body.position.z / radius;
-  body.position.x = nx * MAX_CENTER_RADIUS;
-  body.position.z = nz * MAX_CENTER_RADIUS;
+  body.position.x = nx * limit;
+  body.position.z = nz * limit;
   const outward = body.velocity.x * nx + body.velocity.z * nz;
   if (outward > 0) {
     body.velocity.x -= 1.60 * outward * nx;
@@ -27,8 +35,8 @@ export function throwMotion(random = Math.random) {
   const horizontal = Math.sqrt(1-vertical*vertical);
   const speed = 38+10*random();
   return {
-    position: [.96+random()*.015, 1.55, .96+random()*.015],
-    velocity: [-6.8-random()*1.7, 3.0+random()*.9, -6.8-random()*1.7],
+    position: [.72+random()*.025, 3.25, .72+random()*.025],
+    velocity: [-6.2-random()*1.4, -5.2-random()*1.0, -6.2-random()*1.4],
     angularVelocity: [Math.cos(heading)*horizontal*speed, vertical*speed, Math.sin(heading)*horizontal*speed]
   };
 }
@@ -55,10 +63,12 @@ export function simulateThrow(random = Math.random) {
   world.addBody(body);
   const pose = () => [body.position.x, body.position.y, body.position.z, body.quaternion.x, body.quaternion.y, body.quaternion.z, body.quaternion.w];
   const frames = [pose()];
+  let landingFrame = 0;
   for (let i = 0; i < MAX_STEPS; i++) {
     world.step(STEP);
     keepDieInBowl(body);
     frames.push(pose());
+    if (!landingFrame && body.position.y <= CUBE_SIZE * .88) landingFrame = frames.length - 1;
     if (i > 110 && body.sleepState === CANNON.Body.SLEEPING) break;
   }
   let index = 0, best = -1;
@@ -74,8 +84,11 @@ export function simulateThrow(random = Math.random) {
   body.position.y = half;
   keepDieInBowl(body);
   frames.push(pose());
-  const duration = Math.max(1000, Math.min(2300, (frames.length - 1) * STEP * 1000 / 1.9));
-  return {frames, value: values[index], duration};
+  landingFrame ||= Math.min(45, frames.length - 2);
+  // Leave enough real time for the visible descent, then replay the bounces briskly.
+  const dropDuration = Math.max(300, Math.min(420, landingFrame * STEP * 1000));
+  const duration = dropDuration + Math.max(850, Math.min(1900, (frames.length - 1 - landingFrame) * STEP * 1000 / 1.9));
+  return {frames, value: values[index], duration, landingFrame, dropDuration};
 }
 const spots = [[.25,.25],[.75,.25],[.25,.5],[.75,.5],[.25,.75],[.75,.75],[.5,.5]];
 const pips = [[6],[0,5],[0,6,5],[0,1,4,5],[0,1,4,5,6],[0,1,2,3,4,5]];
@@ -112,9 +125,9 @@ export function createDiceRoller(container) {
   container.append(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-2.75,2.75,2.75,-2.75,.1,30);
+  const camera = new THREE.PerspectiveCamera(22.7, 1, .1, 40);
   camera.up.set(0,0,-1);
-  camera.position.set(0,9,0);
+  camera.position.set(0,CAMERA_HEIGHT,0);
   camera.lookAt(0,0,0);
 
   scene.add(new THREE.HemisphereLight(0xfff6e8,0x748c8b,1.55));
@@ -164,11 +177,11 @@ export function createDiceRoller(container) {
   }
   function prepare() {
     cancel();
-    render([.97, CUBE_SIZE / 2, .97, 0,0,0,1]);
+    render([.73, 3.25, .73, 0,0,0,1]);
   }
   function roll() {
     cancel();
-    const {frames, value, duration} = simulateThrow();
+    const {frames, value, duration, landingFrame, dropDuration} = simulateThrow();
     render(frames[0]);
     return new Promise(resolve => {
       resolveRoll = resolve;
@@ -182,9 +195,11 @@ export function createDiceRoller(container) {
       }
       // Physics uses fixed steps; wall-clock playback never slows down on a low-frame-rate phone.
       function tick(now) {
-        const progress = Math.max(0, Math.min(1, (now - started) / duration));
-        if (progress >= 1) { finish(); return; }
-        const offset = progress * (frames.length - 1);
+        const elapsed = Math.max(0, now - started);
+        if (elapsed >= duration) { finish(); return; }
+        const offset = elapsed <= dropDuration
+          ? elapsed / dropDuration * landingFrame
+          : landingFrame + (elapsed - dropDuration) / (duration - dropDuration) * (frames.length - 1 - landingFrame);
         const i = Math.floor(offset), amount = offset - i;
         const from = frames[i], to = frames[Math.min(i + 1, frames.length - 1)];
         die.position.set(from[0] + (to[0]-from[0])*amount, from[1] + (to[1]-from[1])*amount, from[2] + (to[2]-from[2])*amount);

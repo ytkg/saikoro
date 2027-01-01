@@ -89,10 +89,10 @@ body:has(#dice-dialog[open]) { overflow: hidden; }
 .bowl-art svg { width: 100%; height: auto; display: block; margin: 10px auto; }
 #dice-cube { transform-box: fill-box; transform-origin: center; }
 #dice-cube.rolling { animation: tumble 760ms ease-out; }
-#dice-cube.ready { transform: translate(68px,68px); }
+#dice-cube.ready { transform: translate(60px,60px) scale(1.27); }
 @keyframes tumble {
-  0%, 18% { transform: translate(68px, 68px) rotate(-100deg); }
-  30% { transform: translate(-32px, -35px) rotate(90deg) scale(.92); }
+  0% { transform: translate(60px, 60px) rotate(-100deg) scale(1.27); }
+  30% { transform: translate(-32px, -35px) rotate(90deg) scale(.97); }
   48% { transform: translate(-28px, -14px) rotate(190deg); }
   74% { transform: translate(16px, -20px) rotate(290deg); }
   100% { transform: translate(0) rotate(360deg); }
@@ -400,7 +400,7 @@ body:has(#dice-dialog[open]) { overflow: hidden; }
 </dialog></main>
 <footer class="site-footer wrap">掲載情報の確認日：2027年1月1日。営業日・料金は訪問前に確認してください。</footer>
 <script>
-const physicsURL = "./dice-physics.js?v=1157ddfab7ff";
+const physicsURL = "./dice-physics.js?v=d9d57a70ef66";
 const dialog = document.querySelector("#dice-dialog");
 const title = document.querySelector("#dice-title");
 const rule = document.querySelector("#dice-rule");
