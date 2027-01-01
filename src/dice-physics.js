@@ -20,6 +20,19 @@ export function keepDieInBowl(body) {
   }
   body.aabbNeedsUpdate = true;
 }
+// Throw from the lower-right of the bowl toward its centre, with a guaranteed strong tumble.
+export function throwMotion(random = Math.random) {
+  const heading = 2*Math.PI*random();
+  const vertical = (random()-.5)*1.2;
+  const horizontal = Math.sqrt(1-vertical*vertical);
+  const speed = 20+7*random();
+  return {
+    position: [.89+random()*.04, 1.45, .89+random()*.04],
+    velocity: [-3.5-random()*1.1, 1.8+random()*.7, -3.5-random()*1.1],
+    angularVelocity: [Math.cos(heading)*horizontal*speed, vertical*speed, Math.sin(heading)*horizontal*speed]
+  };
+}
+
 const values = [3, 4, 1, 6, 2, 5];
 const normals = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
 const spots = [[.25,.25],[.75,.25],[.25,.5],[.75,.5],[.25,.75],[.75,.75],[.5,.5]];
@@ -108,7 +121,7 @@ export function createDiceRoller(container) {
     wall.position.set(1.99*Math.sin(angle),1.2,1.99*Math.cos(angle));
     wall.quaternion.setFromEuler(0,angle,0);world.addBody(wall);
   }
-  const body=new CANNON.Body({mass:1,shape:new CANNON.Box(new CANNON.Vec3(cubeSize/2,cubeSize/2,cubeSize/2)),linearDamping:.15,angularDamping:.2,allowSleep:true,sleepSpeedLimit:.13,sleepTimeLimit:.25});
+  const body=new CANNON.Body({mass:1,shape:new CANNON.Box(new CANNON.Vec3(cubeSize/2,cubeSize/2,cubeSize/2)),linearDamping:.10,angularDamping:.14,allowSleep:true,sleepSpeedLimit:.13,sleepTimeLimit:.25});
   world.addBody(body);
   world.addEventListener("postStep",()=>keepDieInBowl(body));
   let frame=null, timeout=null, resolveRoll=null;
@@ -138,12 +151,13 @@ export function createDiceRoller(container) {
   function roll(){
     cancel();
     body.wakeUp();
-    body.position.set((Math.random()-.5)*.8,1.45,(Math.random()-.5)*.8);
+    const motion=throwMotion();
+    body.position.set(...motion.position);
     // A uniformly random unit quaternion gives all six initial faces equal opportunity.
     const a=Math.random(), b=2*Math.PI*Math.random(), c=2*Math.PI*Math.random();
     body.quaternion.set(Math.sqrt(1-a)*Math.sin(b),Math.sqrt(1-a)*Math.cos(b),Math.sqrt(a)*Math.sin(c),Math.sqrt(a)*Math.cos(c));
-    body.velocity.set((Math.random()-.5)*5,1.4,(Math.random()-.5)*5);
-    body.angularVelocity.set((Math.random()-.5)*22,(Math.random()-.5)*22,(Math.random()-.5)*22);
+    body.velocity.set(...motion.velocity);
+    body.angularVelocity.set(...motion.angularVelocity);
     const started=performance.now();
     let last=started;
     return new Promise(resolve=>{
