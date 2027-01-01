@@ -3,371 +3,372 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#124f47">
+<meta name="theme-color" content="#f8f5ee">
 <title>西武新宿線｜サイコロ途中下車の旅</title>
 <meta name="description" content="西武新宿線の全29駅、各駅6軒の飲み屋をサイコロで巡る途中下車の旅。">
 <style>
 :root {
-  --paper: #f7f5ed; --card: #fffefa; --ink: #213831; --muted: #52645c;
-  --accent: #17645a; --line: #cdd8cb;
-  color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color-scheme: light;
+  --paper:#f8f5ee; --card:#fffdfa; --ink:#262642; --muted:#656573;
+  --accent:#3d4fba; --line:#dedbd4; --lemon:#f6dc55; --peach:#ffd8cc;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.6; }
-a { color: var(--accent); }
-a:focus-visible, button:focus-visible { outline: 3px solid #d99730; outline-offset: 3px; }
-.wrap { max-width: 960px; width: calc(100% - 32px); margin-inline: auto; }
-.site-header { background: #124f47; color: white; }
-.site-header .wrap { display: flex; align-items: center; gap: 12px; min-height: 62px; justify-content: space-between; }
-.brand { color: white; font-weight: 750; text-decoration: none; font-size: clamp(15px, 3.8vw, 20px); }
-.brand-die { font-size: 24px; vertical-align: -1px; }
-.line-label { font-size: 12px; white-space: nowrap; border: 1px solid #7fa79d; border-radius: 3px; padding: 2px 8px; }
-.hero { padding: 32px 0 25px; }
-.eyebrow { font-size: 12px; font-weight: 750; letter-spacing: .14em; color: var(--accent); margin: 0 0 4px; }
-h1 { font-size: clamp(26px, 5.5vw, 42px); line-height: 1.24; letter-spacing: -.03em; margin: 0; }
-.hero > p:not(.eyebrow) { color: var(--muted); margin: 10px 0; }
-.stats { display: flex; gap: 22px; color: var(--muted); margin-top: 14px; }
-.stats b { color: var(--ink); font-size: 24px; margin-right: 3px; }
-.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 0 12px; }
-.section-head h2 { margin: 0; font-size: 21px; }
-.section-head > span { font-size: 12px; color: var(--muted); }
-.stations, .shops { list-style: none; padding: 0; margin: 0; }
-.stations { display: grid; gap: 7px; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.station { padding: 11px 14px; background: var(--card); display: flex; gap: 15px; align-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); text-decoration: none; min-height: 65px; }
-.station:hover { border-color: var(--accent); background: #eef5ec; }
-.station-code { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #1c695b; background: #fff; color: #115649; font-size: 10px; font-weight: 800; line-height: 1.1; border-radius: 8px; width: 40px; height: 42px; flex-shrink: 0; }
-.station-code strong { font-size: 19px; }
-.station-name { font-weight: 750; font-size: 18px; overflow-wrap: anywhere; }
-.station-name small { font-size: 12px; color: var(--muted); padding-left: 1px; }
-.chevron { margin-left: auto; color: var(--accent); font-size: 24px; }
-.photo { margin: 0; border-radius: 10px; overflow: hidden; }
-.photo img { width: 100%; max-height: 460px; object-fit: contain; background: #e4e9df; display: block; }
-.photo figcaption { padding: 6px 0; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
-.shop-head { margin-top: 25px; }
-.roll { background: var(--accent); color: white; border: 0; border-radius: 7px; padding: 11px 14px; font: inherit; font-weight: 750; cursor: pointer; }
-.roll:hover { background: #124f47; }
-.shops { display: grid; gap: 8px; }
-.shop { display: flex; align-items: center; gap: 13px; padding: 14px; border: 1px solid var(--line); background: var(--card); border-radius: 9px; }
-.shop.selected { background: #e7f4ea; border: 2px solid var(--accent); padding: 13px; }
-.die { color: #fff; background: var(--accent); border-radius: 8px; width: 36px; height: 36px; font-size: 19px; font-weight: 750; display: grid; place-items: center; flex-shrink: 0; }
-.shop h3 { margin: 0; font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; }
-.shop p { margin: 4px 0 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
-.small-note, .site-footer { color: var(--muted); font-size: 12px; }
-.site-footer { padding-block: 25px; }
-@media (max-width: 640px) {
-  .stations { grid-template-columns: 1fr; }
-  .site-header .wrap { min-height: 56px; }
-  .hero { padding: 25px 0 13px; }
-  .station { min-height: 56px; padding: 8px 11px; gap: 10px; }
-  .station-code { width: 36px; height: 38px; }
-  .station-code strong { font-size: 17px; }
-  .section-head { margin-top: 16px; }
-  .section-head h2 { font-size: 18px; }
-  .roll { font-size: 14px; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.55}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #be5817;outline-offset:3px}
+button{font:inherit;cursor:pointer}
+.wrap{width:calc(100% - 40px);max-width:1024px;margin-inline:auto}
+.site-header{background:var(--paper)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:800;font-size:clamp(13px,3.5vw,18px);letter-spacing:-.04em}
+.brand-die{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:2px;padding:5px;width:28px;height:28px;border-radius:7px;background:var(--accent);transform:rotate(-10deg);flex-shrink:0;box-shadow:2px 2px 0 #b9bbd8}
+.brand-die i{width:4px;height:4px;place-self:center;background:#fff;border-radius:50%}
+.brand-die i:nth-child(1){grid-area:1/1}.brand-die i:nth-child(2){grid-area:1/3}.brand-die i:nth-child(3){grid-area:2/2}.brand-die i:nth-child(4){grid-area:3/1}.brand-die i:nth-child(5){grid-area:3/3}
+.line-label{display:flex;align-items:center;font-size:11px;font-weight:650;white-space:nowrap;gap:5px}
+.mini-ss{display:grid;place-items:center;background:var(--lemon);border-radius:7px;height:24px;width:27px;font-size:12px;font-weight:850}
+.hero{position:relative;background:#394ab2;color:#fff;overflow:hidden;border-radius:25px;min-height:270px;padding:34px 36px 20px;isolation:isolate;box-shadow:0 7px 0 #243270}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:6px;color:#e9eaff;font-size:11px;font-weight:800;letter-spacing:.13em;margin:0 0 11px}
+.route-pill{border:1px solid #e9eaff;border-radius:4px;padding:1px 5px;letter-spacing:0}
+h1{font-size:clamp(32px,6.4vw,62px);line-height:1.13;letter-spacing:-.065em;font-weight:900;margin:0}
+.hero-sub{font-size:14px;margin:12px 0 0;color:#f0f0ff;font-weight:600}
+.hero-art{position:absolute;z-index:0;right:4%;top:4px;width:43%;max-width:380px;height:auto;max-height:245px}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #ffffff55;padding-top:14px;margin-top:24px;position:relative;z-index:1}
+.route-strip{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;white-space:nowrap;flex:1;max-width:440px}
+.route-rail{flex:1;height:3px;min-width:12px;background:#dce0fc;position:relative}
+.route-rail::before,.route-rail::after{content:"";position:absolute;width:9px;height:9px;border:2px solid #dce0fc;background:#394ab2;top:-3px;border-radius:50%}
+.route-rail::before{left:0}.route-rail::after{right:0}
+.stats{display:flex;gap:16px;font-size:12px;white-space:nowrap}
+.stats b{font-size:22px;line-height:1;font-weight:850;color:var(--lemon);letter-spacing:-.05em}
+.journey{margin:32px 0 30px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 12px}
+.section-kicker{font-size:10px;line-height:1.2;font-weight:850;letter-spacing:.13em;color:var(--accent);margin:0 0 4px}
+.section-head h2{margin:0;font-size:clamp(21px,4.8vw,28px);letter-spacing:-.05em;line-height:1.25;font-weight:850}
+.step-note,#station-count{font-size:12px;font-weight:650;color:var(--muted);white-space:nowrap}
+.journey-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.roll{border:0;background:var(--accent);color:white;padding:12px 15px;border-radius:14px;font-weight:800}
+.journey-roll{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;min-height:180px;padding:17px 18px;color:var(--ink);border-radius:21px;border:1px solid #0000000c;transition:transform .15s,box-shadow .15s;box-shadow:0 3px 0 #c3b44c}
+.journey-roll.direction{background:#f8e584}.journey-roll.stop{background:#ffd8cc;box-shadow:0 3px 0 #d1a191}
+.journey-roll:hover{transform:translateY(-2px)}.journey-roll:active{transform:translateY(2px);box-shadow:none}
+.step-label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.step-number{font-weight:850;font-size:10px;border:1px solid currentColor;border-radius:6px;padding:1px 5px;font-variant-numeric:tabular-nums}
+.action-art{position:absolute;right:15px;top:15px;width:clamp(43px,9vw,78px);height:auto;color:#313151;z-index:-1;transform:rotate(-8deg)}
+.stop .action-art{transform:rotate(8deg)}
+.journey-roll strong{font-size:clamp(19px,4.5vw,28px);line-height:1.2;letter-spacing:-.055em;font-weight:850;margin-top:12px}
+.journey-roll small{font-size:12px;font-weight:600;line-height:1.4}
+.roll-cta{display:flex;align-items:center;gap:9px;justify-content:space-between;background:var(--ink);color:white;border-radius:999px;padding:7px 13px;min-width:90px;font-size:14px;font-weight:800;margin-top:auto}
+.roll-cta span{font-size:15px;line-height:1}
+.journey-guide{display:flex;align-items:center;gap:8px;margin:15px 2px 0;font-size:13px;color:var(--muted);font-weight:600}
+.journey-guide b{border:1px solid var(--accent);color:var(--accent);padding:1px 6px;border-radius:5px;font-size:10px}
+.search-row{display:flex;align-items:center;gap:9px;background:#fffdfa;border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:16px;min-height:48px}
+.search-icon{width:21px;height:21px;flex-shrink:0;color:#656573}
+.search-row:focus-within{outline:2px solid var(--accent)}
+#station-search{width:100%;min-width:0;flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:10px 0}
+#station-search:focus{outline:none}
+#station-empty{color:var(--muted);text-align:center;padding:20px}
+.stations,.shops{list-style:none;padding:0;margin:0}
+.stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.stations>li[hidden]{display:none}
+.station-card{background:var(--card);border:1px solid var(--line);border-radius:19px;box-shadow:0 2px 2px #25244207;overflow:hidden}
+.station{display:flex;gap:13px;align-items:center;width:100%;padding:10px 12px;min-height:78px;cursor:pointer;list-style:none}
+.station::-webkit-details-marker{display:none}
+.station:hover{background:#eeedfa}
+.station-code{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:45px;border:2px solid #f0ce49;border-radius:12px;color:var(--ink);font-size:10px;font-weight:850;line-height:1.05;background:#fff9df}
+.station-code strong{font-size:20px;letter-spacing:-.06em}
+.station-name{font-size:18px;letter-spacing:-.04em;font-weight:850;flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.station-name small{font-size:11px;font-weight:600;color:var(--muted);padding-left:2px}
+.station-meta{display:block;font-size:11px;font-weight:550;color:var(--muted);letter-spacing:0;margin-top:4px}
+.station-thumb{width:83px;height:54px;object-fit:cover;flex-shrink:0;border-radius:10px;background:#e8e2d8}
+.chevron{width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);margin:0 3px 5px;flex-shrink:0;transition:transform .16s}
+.station-card[open]{border-color:#929bd7}
+.station-card[open] .station{background:#eeedfa}
+.station-card[open] .chevron{transform:rotate(225deg);margin-bottom:0}
+.station-content{padding:12px}
+.photo{margin:0}
+.photo img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:#eeebe4}
+.photo figcaption{margin-top:5px;font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.shop-head{margin-top:17px;align-items:center}
+.shop-head h3{margin:0;font-size:17px;font-weight:800}
+.shops{display:grid;gap:8px}
+.shop{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #e6e1d9;background:#fff;border-radius:12px}
+.shop.selected{outline:2px solid var(--accent);background:#eeedfa}
+.die{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;width:35px;height:35px;flex-shrink:0;background:#f6e687;border:1px solid #e6d264;border-radius:8px;padding:5px;box-shadow:0 2px 0 #cbb24c}
+.die i{width:5px;height:5px;border-radius:50%;background:#262642}
+.face-1 i{grid-area:2/2;width:8px;height:8px;background:#b33234}
+.face-2 i:nth-child(1),.face-3 i:nth-child(1),.face-4 i:nth-child(1),.face-5 i:nth-child(1),.face-6 i:nth-child(1){grid-area:1/1}
+.face-2 i:nth-child(2),.face-3 i:nth-child(2),.face-4 i:nth-child(2),.face-5 i:nth-child(2),.face-6 i:nth-child(2){grid-area:3/3}
+.face-3 i:nth-child(3),.face-5 i:nth-child(5){grid-area:2/2}
+.face-4 i:nth-child(3),.face-5 i:nth-child(3),.face-6 i:nth-child(3){grid-area:1/3}
+.face-4 i:nth-child(4),.face-5 i:nth-child(4),.face-6 i:nth-child(4){grid-area:3/1}
+.face-6 i:nth-child(5){grid-area:2/1}.face-6 i:nth-child(6){grid-area:2/3}
+.shop h3{font-size:16px;margin:0;line-height:1.35;overflow-wrap:anywhere}
+.shop p{font-size:12px;color:var(--muted);margin:4px 0 0;overflow-wrap:anywhere}
+.small-note,.site-footer{font-size:11px;color:var(--muted)}
+.site-footer{padding-block:28px}
+#dice-dialog{width:min(420px,calc(100% - 26px));max-height:calc(100dvh - 24px);padding:20px;border:0;border-radius:25px;background:var(--card);color:var(--ink);overflow:auto;text-align:center;box-shadow:0 16px 60px #13132c44}
+#dice-dialog::backdrop{background:#181830aa;backdrop-filter:blur(3px)}
+body:has(#dice-dialog[open]){overflow:hidden}
+.dice-dialog-head{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px}
+.dice-dialog-head h2{font-size:clamp(17px,4.6vw,21px);line-height:1.3;letter-spacing:-.04em;margin:0}
+#close-dialog{width:42px;height:42px;flex-shrink:0;border:0;border-radius:50%;background:#ece9e2;color:var(--ink);font-size:24px;line-height:1}
+.dice-rule{background:#eeedfa;color:#38396d;border-radius:999px;padding:5px 12px;display:inline-block;font-size:12px;font-weight:650;margin:6px auto}
+.bowl-art{width:min(100%,320px);aspect-ratio:1;position:relative;margin:10px auto}
+.bowl-art [hidden]{display:none!important}
+#dice-scene,#dice-fallback{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#dice-scene canvas{width:100%;height:auto;display:block;border-radius:14px;margin:0}
+#dice-cube{transform-box:fill-box;transform-origin:center}
+#dice-cube.rolling{animation:tumble 760ms ease-out}
+#dice-cube.ready{transform:translate(60px,60px) scale(1.27)}
+@keyframes tumble{0%{transform:translate(60px,60px) rotate(-100deg) scale(1.27)}30%{transform:translate(-32px,-35px) rotate(90deg) scale(.97)}48%{transform:translate(-28px,-14px) rotate(190deg)}74%{transform:translate(16px,-20px) rotate(290deg)}100%{transform:translate(0) rotate(360deg)}}
+.dice-result{margin:10px 0 12px;padding:10px;background:#f7e890;border-radius:13px;min-height:48px;font-size:clamp(17px,4.6vw,21px);font-weight:850;line-height:1.35;overflow-wrap:anywhere}
+#reroll{background:var(--accent);color:white;border:0;border-radius:999px;padding:12px;width:100%;font-weight:800;min-height:48px}
+#reroll:disabled{opacity:.5;cursor:wait}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 28px)}
+  .site-header .wrap{min-height:55px}
+  .hero{padding:23px 17px 15px;min-height:0;border-radius:20px;box-shadow:0 5px 0 #243270}
+  .hero-art{width:45%;right:1%;top:21px;max-height:145px}
+  .hero-copy{max-width:72%}
+  h1{font-size:clamp(29px,8.5vw,43px)}
+  .eyebrow{font-size:8px;letter-spacing:.09em}
+  .hero-sub{font-size:11px;margin-top:10px;white-space:nowrap}
+  .hero-bottom{margin-top:19px;padding-top:11px;gap:10px}
+  .route-strip{font-size:10px;gap:5px}
+  .stats{gap:8px;font-size:10px}.stats b{font-size:19px}
+  .journey{margin:25px 0 24px}
+  .journey-actions{gap:9px}
+  .journey-roll{min-height:145px;padding:12px;border-radius:17px;gap:4px}
+  .action-art{width:42px;top:9px;right:8px}
+  .step-label{font-size:10px}.step-number{font-size:9px;padding:1px 4px}
+  .journey-roll strong{margin-top:9px;font-size:clamp(17px,4.7vw,22px)}
+  .journey-roll small{font-size:10px}
+  .roll-cta{font-size:12px;min-width:78px;padding:6px 11px}
+  .journey-guide{font-size:12px;margin-top:12px}
+  .stations{grid-template-columns:1fr;gap:9px}
+  .station{min-height:71px;gap:10px;padding:8px 10px}
+  .station-code{width:37px;height:43px}
+  .station-name{font-size:17px}
+  .station-thumb{width:76px;height:53px}
+  .station-content{padding:10px}
+  .photo img{max-height:240px}
+  .shop-head .roll{font-size:13px;padding:10px}
+  #dice-dialog{padding:16px}
 }
-
-.journey { margin: 5px 0 26px; }
-.journey h2 { margin: 0 0 10px; font-size: 20px; }
-.journey-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.journey-actions .journey-roll { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 3px; border-radius: 10px; padding: 13px; min-height: 94px; }
-.journey-roll span, .journey-roll small { font-size: 12px; opacity: .93; font-weight: 500; }
-.journey-roll strong { font-size: 18px; }
-.station { width: 100%; cursor: pointer; list-style: none; }
-.station::-webkit-details-marker { display: none; }
-.station-card[open] .station { border-radius: 10px 10px 0 0; border-color: var(--accent); }
-.station-card[open] .chevron { transform: rotate(90deg); }
-.station-content { background: var(--card); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; padding: 13px; }
-.station-content .photo img { max-height: 290px; }
-.shop-head h3 { margin: 0; font-size: 18px; }
-#dice-dialog { width: min(400px, calc(100% - 26px)); max-height: calc(100dvh - 24px); padding: 20px; border: 0; border-radius: 18px; background: var(--paper); color: var(--ink); overflow-y: auto; text-align: center; }
-#dice-dialog::backdrop { background: rgba(15, 28, 24, .64); }
-body:has(#dice-dialog[open]) { overflow: hidden; }
-.dice-dialog-head { display: flex; justify-content: space-between; align-items: center; text-align: left; gap: 8px; }
-.dice-dialog-head h2 { margin: 0; font-size: 19px; line-height: 1.35; }
-#close-dialog { width: 40px; height: 40px; flex-shrink: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--ink); font-size: 25px; line-height: 1; cursor: pointer; }
-.dice-rule { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-.bowl-art svg { width: 100%; height: auto; display: block; margin: 10px auto; }
-#dice-cube { transform-box: fill-box; transform-origin: center; }
-#dice-cube.rolling { animation: tumble 760ms ease-out; }
-#dice-cube.ready { transform: translate(60px,60px) scale(1.27); }
-@keyframes tumble {
-  0% { transform: translate(60px, 60px) rotate(-100deg) scale(1.27); }
-  30% { transform: translate(-32px, -35px) rotate(90deg) scale(.97); }
-  48% { transform: translate(-28px, -14px) rotate(190deg); }
-  74% { transform: translate(16px, -20px) rotate(290deg); }
-  100% { transform: translate(0) rotate(360deg); }
+@media(max-width:350px){
+  .line-label>span:last-child{display:none}.brand{font-size:13px}
+  .hero{padding-inline:13px}.hero-copy{max-width:76%}.hero-art{width:40%;top:25px;right:0}
+  .route-strip{font-size:9px}.stats{gap:5px}.stats b{font-size:18px}.hero-sub{font-size:10px}
+  .journey-roll{padding:10px}.action-art{width:35px;right:6px}.journey-roll small{font-size:9px}
+  .station-thumb{width:60px}
 }
-.dice-result { margin: 7px 0 16px; min-height: 34px; font-size: 21px; font-weight: 800; overflow-wrap: anywhere; }
-#reroll { background: var(--accent); color: white; border: 0; border-radius: 9px; padding: 12px 10px; width: 100%; font: inherit; font-weight: 750; cursor: pointer; }
-#reroll:disabled { opacity: .5; cursor: wait; }
-@media (max-width: 640px) {
-  .journey-actions .journey-roll { padding: 10px; }
-  .journey-roll strong { font-size: 16px; }
-  .journey-roll span, .journey-roll small { font-size: 11px; }
-  .station-content .photo img { max-height: 240px; }
-}
-.bowl-art { width: min(100%, 320px); margin: 0 auto; }
-.bowl-art [hidden] { display: none !important; }
-#dice-scene canvas { width: 100%; height: auto; display: block; margin: 10px 0; border-radius: 10px; }
-
-/* Travel guide: clear hierarchy, compact station navigation and focused actions. */
-:root { --paper: #f5f2e9; --card: #fffdf7; --ink: #162f29; --muted: #55695f; --accent: #17645a; --line: #d5dcd0; }
-.site-header { background: #123d35; }
-.brand { font-size: clamp(14px, 3.7vw, 19px); font-weight: 720; }
-.brand-die { font-size: 22px; }
-.line-label { display: flex; align-items: center; gap: 5px; font-weight: 800; border-color: #6e9a89; border-radius: 5px; }
-.line-label span { font-size: 11px; font-weight: 500; }
-.hero { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: end; padding: 27px 0 14px; }
-.eyebrow { grid-column: 1/-1; display: flex; align-items: center; gap: 6px; font-size: 10px; }
-.route-pill { border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; padding: 1px 5px; font-weight: 800; letter-spacing: .03em; }
-.hero h1 { grid-column: 1; font-size: clamp(32px, 7vw, 42px); margin-top: 5px; }
-.hero > p:not(.eyebrow) { grid-column: 1/-1; margin: 6px 0 13px; font-size: 14px; }
-.route-strip { grid-column: 1; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-weight: 650; }
-.route-rail { height: 3px; background: #83aa93; position: relative; flex: 1; min-width: 20px; }
-.route-rail::before, .route-rail::after { content: ""; position: absolute; top: -3px; width: 7px; height: 7px; background: var(--paper); border: 1.5px solid #49856c; border-radius: 50%; }
-.route-rail::before { left: 0; } .route-rail::after { right: 0; }
-.stats { grid-column: 2; grid-row: 2; margin-top: 0; font-size: 12px; gap: 10px; padding-bottom: 2px; }
-.stats b { font-size: 24px; letter-spacing: -.06em; margin: 0; }
-.journey { margin: 14px 0 24px; padding-top: 6px; border-top: 1px solid var(--line); }
-.section-head .section-kicker { font-weight: 550; }
-.journey-actions { gap: 10px; }
-.journey-actions .journey-roll { position: relative; overflow: hidden; color: white; border: 1px solid #2c7162; border-radius: 12px; background: linear-gradient(150deg,#226a5a,#123f35); min-height: 126px; padding: 13px; gap: 5px; transition: background .15s, transform .12s; }
-.journey-actions .journey-roll:nth-child(2) { background: linear-gradient(150deg,#326f67,#1a514c); }
-.journey-actions .journey-roll:active { transform: scale(.985); }
-.journey-roll .step-label { display: flex; align-items: center; gap: 6px; font-size: 11px; opacity: 1; }
-.journey-roll .step-number { border: 1px solid #a3c8af80; border-radius: 4px; padding: 1px 4px; font-variant-numeric: tabular-nums; font-size: 10px; }
-.journey-roll strong { font-size: clamp(17px,4.25vw,24px); font-weight: 800; line-height: 1.3; }
-.journey-roll .roll-cta { font-size: 14px; font-weight: 750; display: flex; align-items: center; gap: 5px; margin-top: 1px; }
-.journey-roll .roll-cta span { font-size: 18px; line-height: 1; }
-.journey-roll small { font-size: 10px; opacity: .9; white-space: nowrap; }
-.journey-guide { font-size: 12px; color: var(--muted); margin: 9px 0 0; }
-.journey-guide b { color: var(--accent); margin: 0 3px; }
-.search-row { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; background: var(--card); margin-bottom: 12px; min-height: 46px; }
-.search-icon { font-size: 23px; line-height: 1; color: var(--muted); }
-.search-row:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
-#station-search { min-width: 0; flex: 1; width: 100%; font: inherit; font-size: 16px; color: var(--ink); border: 0; background: transparent; padding: 10px 0; }
-#station-search:focus { outline: 0; }
-#station-empty { color: var(--muted); text-align: center; padding: 20px; }
-.stations > li[hidden] { display: none; }
-.stations { gap: 8px; }
-.station { border-radius: 11px; min-height: 61px; box-shadow: 0 1px 2px #1e3f2810; }
-.station:focus-visible { outline: 3px solid #d99730; outline-offset: 2px; }
-.station-code { border-color: #236857; border-radius: 9px; }
-.station-name { flex: 1; }
-.station-meta { font-size: 12px; font-weight: 650; color: var(--muted); margin-left: auto; white-space: nowrap; }
-.chevron { margin-left: 0; transition: transform .12s; font-weight: 700; }
-.station-card[open] .station { background: #eaf2e9; }
-.station-content { padding: 12px; border-color: #a9bfad; }
-.station-content .photo img { border-radius: 8px; }
-.photo figcaption { font-size: 10px; }
-.shops { gap: 6px; }
-.shop { background: #fbfaf3; padding: 12px; border-color: #e2e5da; border-radius: 8px; }
-.shop.selected { padding: 11px; background: #dbeddf; }
-.shop h3 { font-size: 16px; }
-.shop p { font-size: 13px; line-height: 1.55; }
-.die { width: 32px; height: 32px; font-size: 17px; border-radius: 7px; }
-#dice-dialog { border-radius: 20px; background: #faf7ef; padding: 18px; }
-.dice-dialog-head h2 { font-size: clamp(17px,4.6vw,20px); }
-.dice-rule { background: #eaece1; border-radius: 999px; padding: 5px 10px; display: inline-block; font-size: 12px; margin: 6px auto; }
-.dice-result { background: #e9f1e7; border: 1px solid #d2e2d3; border-radius: 10px; padding: 10px; min-height: 48px; line-height: 1.38; font-size: clamp(17px,4.6vw,20px); }
-#reroll { min-height: 46px; border-radius: 9px; }
-@media (max-width:640px) {
-  .hero { padding-top: 21px; column-gap: 8px; }
-  .stats { gap: 8px; }
-  .stats b { font-size: 22px; }
-  .journey-actions .journey-roll { padding: 10px; min-height: 113px; }
-  .journey-roll small { font-size: 10px; }
-  .station { min-height: 57px; padding: 8px 10px; }
-  .station-name { font-size: 17px; }
-  .station-meta { font-size: 11px; }
-  #dice-dialog { padding: 15px; }
-}
-@media (max-width:350px) { .stats { gap: 5px; font-size: 10px; }.stats b {font-size:20px}.journey-roll small {font-size:9px}.brand {font-size:13px}.line-label span{display:none} }
-@media (prefers-reduced-motion:reduce) { .journey-roll,.chevron { transition:none; } }
-.bowl-art { position: relative; aspect-ratio: 1; margin: 10px auto; }
-#dice-scene, #dice-fallback { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
-#dice-scene canvas { margin: 0; }
+@media(prefers-reduced-motion:reduce){.journey-roll,.chevron{transition:none}}
 
 </style>
 </head>
 <body>
-<header class="site-header"><div class="wrap"><a href="index.html" class="brand"><span class="brand-die" aria-hidden="true">⚄</span> サイコロ途中下車の旅</a><span class="line-label" aria-label="西武新宿線">SS <span>西武新宿線</span></span></div></header>
-<main class="wrap"><section class="hero" aria-labelledby="route-title"><p class="eyebrow"><span class="route-pill">SS</span> SEIBU SHINJUKU LINE</p><h1 id="route-title">西武新宿線</h1><p>次の駅も、次の一杯もサイコロで。</p><div class="route-strip"><span>西武新宿</span><span class="route-rail" aria-hidden="true"></span><span>本川越</span></div><div class="stats"><span><b>29</b> 駅</span><span><b>174</b> 軒</span></div></section>
-<section class="journey" aria-labelledby="journey-title"><div class="section-head"><h2 id="journey-title">旅のサイコロ</h2></div><div class="journey-actions"><button class="roll journey-roll" type="button" data-mode="direction"><span class="step-label"><span class="step-number">01</span> 電車に乗る前</span><strong>上り・下り</strong><span class="roll-cta">振る <span aria-hidden="true">⚄</span></span><small>奇数：上り　偶数：下り</small></button><button class="roll journey-roll" type="button" data-mode="stop"><span class="step-label"><span class="step-number">02</span> 乗車中</span><strong>降りる・通過</strong><span class="roll-cta">振る <span aria-hidden="true">⚄</span></span><small>奇数：降りる　偶数：通過</small></button></div><p class="journey-guide"><b>03</b> 降りたら駅名を開いて、飲み屋を決めよう。</p></section>
-<section aria-labelledby="station-list"><div class="section-head station-section"><h2 id="station-list">駅一覧</h2><span id="station-count" aria-live="polite">29駅</span></div><label class="search-row"><span aria-hidden="true" class="search-icon">⌕</span><input id="station-search" type="search" autocomplete="off" placeholder="駅名・駅番号で検索" aria-label="駅名・駅番号で検索"></label><p id="station-empty" hidden>該当する駅がありません。</p><ol class="stations"><li data-station-search="西武新宿駅 SS01 01"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>01</strong></span><span class="station-name">西武新宿<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<header class="site-header"><div class="wrap"><a href="index.html" class="brand"><span class="brand-die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>サイコロ途中下車の旅</a><span class="line-label" aria-label="西武新宿線"><span class="mini-ss">SS</span> <span>西武新宿線</span></span></div></header>
+<main class="wrap"><section class="hero" aria-labelledby="route-title"><div class="hero-copy"><p class="eyebrow"><span class="route-pill">SS</span> SEIBU SHINJUKU LINE</p><h1 id="route-title">次の駅は、<br>サイコロ次第。</h1><p class="hero-sub">西武新宿線を、気ままに飲み歩く。</p></div><svg viewBox="0 0 260 206" role="presentation" aria-hidden="true" class="hero-art">
+<circle cx="145" cy="100" r="91" fill="#f6dc55"/>
+<path d="M14 188 Q85 158 154 173 T255 156" fill="none" stroke="#f8f5ee" stroke-width="3" stroke-dasharray="5 7"/>
+<g transform="translate(34 51) rotate(-9 95 62)">
+<path d="M20 111 5 133M169 111l17 22M73 111l-4 22M120 111l4 22" stroke="#222446" stroke-width="5" stroke-linecap="round"/>
+<rect x="4" y="128" width="190" height="5" rx="2" fill="#222446"/>
+<rect x="11" y="18" width="174" height="94" rx="17" fill="#fcf9ee" stroke="#252442" stroke-width="3"/>
+<rect x="15" y="82" width="166" height="18" fill="#e7b229"/>
+<path d="M15 96H181" stroke="#df8831" stroke-width="4"/>
+<rect x="24" y="30" width="61" height="45" rx="8" fill="#273050"/>
+<rect x="91" y="30" width="43" height="45" rx="7" fill="#273050"/>
+<rect x="142" y="30" width="30" height="45" rx="7" fill="#273050"/>
+<path d="M40 39l-10 15m37-15L46 66m61-27-10 15" stroke="#7c9fba" stroke-width="3" stroke-linecap="round"/>
+<circle cx="37" cy="92" r="7" fill="#fff8d5" stroke="#252442" stroke-width="2"/><circle cx="160" cy="92" r="7" fill="#fff8d5" stroke="#252442" stroke-width="2"/>
+<rect x="50" y="22" width="45" height="8" rx="4" fill="#252442"/>
+<path d="M86 7h27l8 11H78z" fill="#252442"/>
+<circle cx="47" cy="116" r="11" fill="#252442"/><circle cx="149" cy="116" r="11" fill="#252442"/>
+</g>
+<g transform="translate(176 10) rotate(15 30 30)">
+<path d="M3 9 16 1h47v48L50 62H3z" fill="#c6d7ff" stroke="#252442" stroke-width="3" stroke-linejoin="round"/>
+<rect x="3" y="9" width="47" height="53" rx="8" fill="#fffaf2" stroke="#252442" stroke-width="3"/>
+<path d="M50 17 63 4v45L50 62z" fill="#a7bbed" stroke="#252442" stroke-width="2"/>
+<g fill="#252442"><circle cx="16" cy="22" r="4"/><circle cx="37" cy="22" r="4"/><circle cx="26.5" cy="35" r="4"/><circle cx="16" cy="49" r="4"/><circle cx="37" cy="49" r="4"/></g><circle cx="56" cy="30" r="3" fill="#252442"/>
+</g><path d="M24 30v22M13 41h22M219 102v14m-7-7h14" stroke="#fff9ef" stroke-width="3" stroke-linecap="round"/>
+<circle cx="22" cy="77" r="5" fill="#ffad9c"/><circle cx="235" cy="133" r="5" fill="#ffad9c"/>
+</svg><div class="hero-bottom"><div class="route-strip"><span>西武新宿</span><span class="route-rail" aria-hidden="true"></span><span>本川越</span></div><div class="stats"><span><b>29</b> 駅</span><span><b>174</b> 軒</span></div></div></section>
+<section class="journey" aria-labelledby="journey-title"><div class="section-head"><div><p class="section-kicker">LET'S PLAY</p><h2 id="journey-title">旅のサイコロ</h2></div><span class="step-note">その場で運試し</span></div><div class="journey-actions"><button class="roll journey-roll direction" type="button" data-mode="direction"><span class="step-label"><span class="step-number">01</span> 乗る前に</span><svg viewBox="0 0 80 80" aria-hidden="true" class="action-art"><circle cx="40" cy="40" r="38" fill="#fff" opacity=".55"/><path d="M14 30h49l-12-12M66 50H17l12 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="30" r="4" fill="#ff8f74"/><circle cx="57" cy="50" r="4" fill="#ff8f74"/></svg><strong>上り・下り</strong><small>奇数：上り / 偶数：下り</small><span class="roll-cta">振る <span aria-hidden="true">↗</span></span></button><button class="roll journey-roll stop" type="button" data-mode="stop"><span class="step-label"><span class="step-number">02</span> 乗車中に</span><svg viewBox="0 0 80 80" aria-hidden="true" class="action-art"><circle cx="40" cy="40" r="38" fill="#fff" opacity=".53"/><rect x="17" y="15" width="45" height="50" rx="8" fill="#fff9ea" stroke="currentColor" stroke-width="3"/><path d="M39.5 18v44M22 37h13M45 37h12" fill="none" stroke="currentColor" stroke-width="3"/><rect x="23" y="22" width="11" height="12" rx="2" fill="#f6a993"/><rect x="45" y="22" width="11" height="12" rx="2" fill="#f6a993"/><path d="m24 53-10 0 5-5m-5 5 5 5m37-5 10 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>降りる・通過</strong><small>奇数：降りる / 偶数：通過</small><span class="roll-cta">振る <span aria-hidden="true">↗</span></span></button></div><p class="journey-guide"><b>03</b> 降りた駅を開いて、次の一杯を決めよう。</p></section>
+<section aria-labelledby="station-list"><div class="section-head station-section"><div><p class="section-kicker">STATION GUIDE</p><h2 id="station-list">どの駅で降りる？</h2></div><span id="station-count" aria-live="polite">29駅</span></div><label class="search-row"><svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="station-search" type="search" autocomplete="off" placeholder="駅名・駅番号で検索" aria-label="駅名・駅番号で検索"></label><p id="station-empty" hidden>該当する駅がありません。</p><ol class="stations"><li data-station-search="西武新宿駅 SS01 01"><details class="station-card" name="station">
+<summary class="station"><span class="station-code">SS <strong>01</strong></span><span class="station-name">西武新宿<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss01.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss01.jpg" alt="西武新宿駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Ibamoto / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:IBA-Seibu-Shinjuku-sta-202104.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="西武新宿">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>立呑み 龍馬</h3><p>立ち飲み・串揚げ　徒歩3分　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>一軒め酒場 西武新宿駅前店</h3><p>大衆酒場　徒歩1分　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>とりいちず酒場 西武新宿駅前店</h3><p>鶏料理　徒歩1分　席料・お通しなし　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>居酒屋一休99 新宿歌舞伎町店</h3><p>大衆酒場　214m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>大衆酒場 鳥町</h3><p>焼鳥　徒歩1分　串143円〜</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>鳥道酒場 新宿歌舞伎町店</h3><p>焼鳥　201m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>立呑み 龍馬</h3><p>立ち飲み・串揚げ　徒歩3分　夜1千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>一軒め酒場 西武新宿駅前店</h3><p>大衆酒場　徒歩1分　夜2千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>とりいちず酒場 西武新宿駅前店</h3><p>鶏料理　徒歩1分　席料・お通しなし　夜2千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>居酒屋一休99 新宿歌舞伎町店</h3><p>大衆酒場　214m　夜2千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>大衆酒場 鳥町</h3><p>焼鳥　徒歩1分　串143円〜</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>鳥道酒場 新宿歌舞伎町店</h3><p>焼鳥　201m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="高田馬場駅 SS02 02"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>02</strong></span><span class="station-name">高田馬場<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>02</strong></span><span class="station-name">高田馬場<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss02.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss02.jpg" alt="高田馬場駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Asanagi / <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Takadanobaba_Station_Waseda_entrance_2026-07-20.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="高田馬場">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>炎天下</h3><p>立ち飲み　徒歩3分　夜2〜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>まるの</h3><p>立ち飲み　徒歩7分　席料・お通しなし　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>焼鳥 串カツ＆飲み放題 たま高田馬場店</h3><p>焼鳥・串カツ　駅近　席料・お通しなし　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>一軒め酒場 高田馬場さかえ通り店</h3><p>大衆酒場　124m　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>大衆酒場 いける屋</h3><p>大衆酒場　徒歩1分　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>大衆酒場55 高田馬場店</h3><p>もつ焼き　徒歩3分　夜4〜5千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>炎天下</h3><p>立ち飲み　徒歩3分　夜2〜4千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>まるの</h3><p>立ち飲み　徒歩7分　席料・お通しなし　夜1千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>焼鳥 串カツ＆飲み放題 たま高田馬場店</h3><p>焼鳥・串カツ　駅近　席料・お通しなし　夜3千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>一軒め酒場 高田馬場さかえ通り店</h3><p>大衆酒場　124m　夜1千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>大衆酒場 いける屋</h3><p>大衆酒場　徒歩1分　夜2千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>大衆酒場55 高田馬場店</h3><p>もつ焼き　徒歩3分　夜4〜5千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="下落合駅 SS03 03"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>03</strong></span><span class="station-name">下落合<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>03</strong></span><span class="station-name">下落合<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss03.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss03.jpg" alt="下落合駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Asanagi / <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Shimo-Ochiai_station_north_entrance_2013-04-25.JPG">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="下落合">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>BUONO×BUONO</h3><p>イタリアンバル　75m　席料330円　夜2〜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>鳥ふじ</h3><p>居酒屋　62m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>やきとり 利道</h3><p>焼鳥　162m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>coffee×beer FOR REST</h3><p>クラフトビールカフェ　34m　昼〜夕方　予算1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>サンラク</h3><p>和食　68m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>ブッダスパイス</h3><p>ネパール料理・ビール　27m　夜1千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>BUONO×BUONO</h3><p>イタリアンバル　75m　席料330円　夜2〜3千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>鳥ふじ</h3><p>居酒屋　62m　夜2千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>やきとり 利道</h3><p>焼鳥　162m　夜3千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>coffee×beer FOR REST</h3><p>クラフトビールカフェ　34m　昼〜夕方　予算1千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>サンラク</h3><p>和食　68m　夜4千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>ブッダスパイス</h3><p>ネパール料理・ビール　27m　夜1千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="中井駅 SS04 04"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>04</strong></span><span class="station-name">中井<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>04</strong></span><span class="station-name">中井<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss04.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss04.jpg" alt="中井駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Nyao148 / <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Nakai-Sta-S.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="中井">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>やきとり にしだ場 中井店</h3><p>焼鳥　69m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>串揚げ あげあげ 中井店</h3><p>串揚げ　徒歩2分　夜2〜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>四文屋 中井店</h3><p>串焼き　徒歩1分　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>居酒屋田</h3><p>焼鳥　徒歩2分　お通しあり　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>串かつ 源</h3><p>串揚げ　徒歩3分　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>小島</h3><p>魚屋併設居酒屋　徒歩1分　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>やきとり にしだ場 中井店</h3><p>焼鳥　69m　夜3千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>串揚げ あげあげ 中井店</h3><p>串揚げ　徒歩2分　夜2〜3千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>四文屋 中井店</h3><p>串焼き　徒歩1分　夜4千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>居酒屋田</h3><p>焼鳥　徒歩2分　お通しあり　夜2千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>串かつ 源</h3><p>串揚げ　徒歩3分　夜2千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>小島</h3><p>魚屋併設居酒屋　徒歩1分　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="新井薬師前駅 SS05 05"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>05</strong></span><span class="station-name">新井薬師前<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>05</strong></span><span class="station-name">新井薬師前<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss05.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss05.jpg" alt="新井薬師前駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Suikotei / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Araiyakushi-mae_Station_North_2019.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="新井薬師前">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>焼き鳥と油そば 大森屋 新井薬師前店</h3><p>炭火焼鳥　駅近　お通し・席料なし　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>間（あわい）</h3><p>立ち飲み　駅周辺　酒500円〜</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>飲み処Familiar</h3><p>炭火焼き　63m　お通し330円　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>四文屋 新井薬師本店</h3><p>もつ焼き　69m　発祥の本店　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>駒鳥</h3><p>居酒屋　徒歩30秒　お通し300円　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>お酒とお肴 ふふふ</h3><p>クラフトビール　44m　チャージなし　夜3〜4千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>焼き鳥と油そば 大森屋 新井薬師前店</h3><p>炭火焼鳥　駅近　お通し・席料なし　夜1千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>間（あわい）</h3><p>立ち飲み　駅周辺　酒500円〜</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>飲み処Familiar</h3><p>炭火焼き　63m　お通し330円　夜1千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>四文屋 新井薬師本店</h3><p>もつ焼き　69m　発祥の本店　夜2千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>駒鳥</h3><p>居酒屋　徒歩30秒　お通し300円　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>お酒とお肴 ふふふ</h3><p>クラフトビール　44m　チャージなし　夜3〜4千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="沼袋駅 SS06 06"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>06</strong></span><span class="station-name">沼袋<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>06</strong></span><span class="station-name">沼袋<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss06.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss06.jpg" alt="沼袋駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Suikotei / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Numabukuro_Station_North_2019.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="沼袋">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>立呑み おりはら</h3><p>立ち飲み　駅周辺　予算未掲載</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>大衆酒場 萬両</h3><p>老舗　徒歩1分　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>四文屋 沼袋店</h3><p>串焼き　徒歩1分　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>越前屋 沼袋店</h3><p>やきとん　徒歩1分（旧：筑前屋）　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>勝ちゃん</h3><p>焼鳥　徒歩1分　予算未掲載</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>オイスター酒場 稲ちゃん</h3><p>牡蠣　徒歩3分　牡蠣280円</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>立呑み おりはら</h3><p>立ち飲み　駅周辺　予算未掲載</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>大衆酒場 萬両</h3><p>老舗　徒歩1分　夜2千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>四文屋 沼袋店</h3><p>串焼き　徒歩1分　夜2千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>越前屋 沼袋店</h3><p>やきとん　徒歩1分（旧：筑前屋）　夜1千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>勝ちゃん</h3><p>焼鳥　徒歩1分　予算未掲載</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>オイスター酒場 稲ちゃん</h3><p>牡蠣　徒歩3分　牡蠣280円</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="野方駅 SS07 07"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>07</strong></span><span class="station-name">野方<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>07</strong></span><span class="station-name">野方<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss07.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss07.jpg" alt="野方駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Asanagi / <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Nogata_Station_south_entrance_2024-03-10.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="野方">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>晩杯屋 野方店</h3><p>立ち飲み　徒歩3分　椅子使用時席料70円　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>すっぴん酒場</h3><p>名物もつ焼き　徒歩5分　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>焼き鳥と油そば 大森屋</h3><p>焼鳥　143m　お通しなし・席料150円　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>まめたい商店 野方店</h3><p>おでん　180m　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>炭火焼 きさぶろうのやきとり</h3><p>焼鳥　100m　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>野方餃子 本店</h3><p>餃子　390m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>晩杯屋 野方店</h3><p>立ち飲み　徒歩3分　椅子使用時席料70円　夜1千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>すっぴん酒場</h3><p>名物もつ焼き　徒歩5分　夜1千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>焼き鳥と油そば 大森屋</h3><p>焼鳥　143m　お通しなし・席料150円　夜2千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>まめたい商店 野方店</h3><p>おでん　180m　夜1千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>炭火焼 きさぶろうのやきとり</h3><p>焼鳥　100m　夜1千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>野方餃子 本店</h3><p>餃子　390m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="都立家政駅 SS08 08"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>08</strong></span><span class="station-name">都立家政<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>08</strong></span><span class="station-name">都立家政<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss08.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss08.jpg" alt="都立家政駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Asanagi / <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Toritsu-Kasei_station_south_entrance_2013-04-25.JPG">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="都立家政">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>区民酒場 もっきり。</h3><p>立ち飲み　61m　日本酒約200円</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>もつ焼き ふじ井</h3><p>もつ焼き　72m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>ちび太ン家</h3><p>おでん　55m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>大衆居酒屋 くりりん</h3><p>大衆酒場　195m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>オタクノオニカイ</h3><p>海鮮　309m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>炭火焼鳥はんどん</h3><p>焼鳥　113m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>区民酒場 もっきり。</h3><p>立ち飲み　61m　日本酒約200円</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>もつ焼き ふじ井</h3><p>もつ焼き　72m　夜2千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>ちび太ン家</h3><p>おでん　55m　夜2千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>大衆居酒屋 くりりん</h3><p>大衆酒場　195m　夜2千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>オタクノオニカイ</h3><p>海鮮　309m　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>炭火焼鳥はんどん</h3><p>焼鳥　113m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="鷺ノ宮駅 SS09 09"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>09</strong></span><span class="station-name">鷺ノ宮<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>09</strong></span><span class="station-name">鷺ノ宮<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss09.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss09.jpg" alt="鷺ノ宮駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Asanagi / <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Saginomiya_station_south_entrance_2013-04-25.JPG">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="鷺ノ宮">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>立ち飲み ひらめいた</h3><p>立ち飲み　37m　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>立呑みブーガル</h3><p>立ち飲み　98m　つまみ約380円</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>こうざん</h3><p>焼鳥　127m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>無限大 焼き鳥＆居酒屋</h3><p>焼鳥　55m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>やきとり にしだ場 鷺宮店</h3><p>焼鳥　146m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>呑み屋もす</h3><p>居酒屋　368m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>立ち飲み ひらめいた</h3><p>立ち飲み　37m　夜1千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>立呑みブーガル</h3><p>立ち飲み　98m　つまみ約380円</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>こうざん</h3><p>焼鳥　127m　夜4千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>無限大 焼き鳥＆居酒屋</h3><p>焼鳥　55m　夜2千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>やきとり にしだ場 鷺宮店</h3><p>焼鳥　146m　夜2千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>呑み屋もす</h3><p>居酒屋　368m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="下井草駅 SS10 10"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>10</strong></span><span class="station-name">下井草<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>10</strong></span><span class="station-name">下井草<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss10.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss10.jpg" alt="下井草駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Asanagi / <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Shimo-Igusa_Station_south_side_2022-09-25.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="下井草">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>焼鳥日高 下井草店</h3><p>焼鳥　徒歩1分　平均1,200円</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>やきとり にしだ場 下井草店</h3><p>焼鳥　徒歩2分　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>田介</h3><p>焼鳥　徒歩2分　串約180円</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>淡菜房 下井草店</h3><p>居酒屋　徒歩2分　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>さかな処 瀧</h3><p>海鮮　111m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>石丸商店</h3><p>居酒屋　36m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>焼鳥日高 下井草店</h3><p>焼鳥　徒歩1分　平均1,200円</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>やきとり にしだ場 下井草店</h3><p>焼鳥　徒歩2分　夜3千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>田介</h3><p>焼鳥　徒歩2分　串約180円</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>淡菜房 下井草店</h3><p>居酒屋　徒歩2分　夜3千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>さかな処 瀧</h3><p>海鮮　111m　夜4千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>石丸商店</h3><p>居酒屋　36m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="井荻駅 SS11 11"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>11</strong></span><span class="station-name">井荻<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>11</strong></span><span class="station-name">井荻<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss11.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss11.jpg" alt="井荻駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：コヨミヤ / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Iogi_Station(South)_20230520.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="井荻">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>串焼処まとい</h3><p>串焼き　47m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>やきとり にしだ場 井荻店</h3><p>焼鳥　175m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>居酒屋 しげたん</h3><p>居酒屋　162m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>酒処 つる竹</h3><p>酒処　187m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>やわらぎ 日本酒とおにぎり</h3><p>日本酒・おにぎり　109m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>井荻バル HALE BALE</h3><p>イタリアン　119m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>串焼処まとい</h3><p>串焼き　47m　夜3千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>やきとり にしだ場 井荻店</h3><p>焼鳥　175m　夜2千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>居酒屋 しげたん</h3><p>居酒屋　162m　夜2千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>酒処 つる竹</h3><p>酒処　187m　夜2千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>やわらぎ 日本酒とおにぎり</h3><p>日本酒・おにぎり　109m　夜2千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>井荻バル HALE BALE</h3><p>イタリアン　119m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="上井草駅 SS12 12"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>12</strong></span><span class="station-name">上井草<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>12</strong></span><span class="station-name">上井草<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss12.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss12.jpg" alt="上井草駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Asanagi / <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:South_entrance_of_Kami-Igusa_Station_(1)_2022-09-04.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="上井草">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>やきとん だるま 上井草</h3><p>やきとん　13m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>和の台所 ぼっちり</h3><p>和食　28m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>鰻のやどき</h3><p>うなぎ　26m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>大連家庭料理 居酒屋 熙宴</h3><p>中華　62m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>南部屋</h3><p>郷土料理　121m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>美味しんぼ</h3><p>食堂居酒屋　180m　夜1千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>やきとん だるま 上井草</h3><p>やきとん　13m　夜2千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>和の台所 ぼっちり</h3><p>和食　28m　夜3千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>鰻のやどき</h3><p>うなぎ　26m　夜2千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>大連家庭料理 居酒屋 熙宴</h3><p>中華　62m　夜3千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>南部屋</h3><p>郷土料理　121m　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>美味しんぼ</h3><p>食堂居酒屋　180m　夜1千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="上石神井駅 SS13 13"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>13</strong></span><span class="station-name">上石神井<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>13</strong></span><span class="station-name">上石神井<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss13.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss13.jpg" alt="上石神井駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Asanagi / <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Kamishakujii_Station_south_entrance_2026-05-10.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="上石神井">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>綱とり</h3><p>焼鳥　242m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>旬創酒場べっぴん</h3><p>串焼き　175m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>な～ちゃん</h3><p>沖縄料理　142m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>いわき</h3><p>居酒屋　167m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>作</h3><p>日本酒　336m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>鉄板焼 くるみ</h3><p>鉄板焼　200m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>綱とり</h3><p>焼鳥　242m　夜2千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>旬創酒場べっぴん</h3><p>串焼き　175m　夜3千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>な～ちゃん</h3><p>沖縄料理　142m　夜2千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>いわき</h3><p>居酒屋　167m　夜2千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>作</h3><p>日本酒　336m　夜2千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>鉄板焼 くるみ</h3><p>鉄板焼　200m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="武蔵関駅 SS14 14"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>14</strong></span><span class="station-name">武蔵関<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>14</strong></span><span class="station-name">武蔵関<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss14.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss14.jpg" alt="武蔵関駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：MaedaAkihiko / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Musashi-seki-STA.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="武蔵関">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>大衆鉄板ヒナタ</h3><p>鉄板焼　21m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>たこ焼き・焼鳥専門店 和楽</h3><p>たこ焼き・焼鳥　141m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>やきとり にしだ場 武蔵関店</h3><p>焼鳥　51m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>ほりほり</h3><p>焼鳥　180m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>はなしのぶ</h3><p>日本酒　164m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>おお春</h3><p>海鮮　311m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>大衆鉄板ヒナタ</h3><p>鉄板焼　21m　夜2千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>たこ焼き・焼鳥専門店 和楽</h3><p>たこ焼き・焼鳥　141m　夜2千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>やきとり にしだ場 武蔵関店</h3><p>焼鳥　51m　夜2千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>ほりほり</h3><p>焼鳥　180m　夜3千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>はなしのぶ</h3><p>日本酒　164m　夜2千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>おお春</h3><p>海鮮　311m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="東伏見駅 SS15 15"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>15</strong></span><span class="station-name">東伏見<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>15</strong></span><span class="station-name">東伏見<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss15.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss15.jpg" alt="東伏見駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Suikotei / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Higashi-Fushimi_Station_North_2019.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="東伏見">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>大衆 瀬崎</h3><p>もつ焼き　82m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>や台ずし 東伏見北口駅前町</h3><p>寿司居酒屋　93m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>ひょうたん</h3><p>焼鳥　123m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>鶏と玉子 東伏見北口店</h3><p>鶏料理　96m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>リトル ラック</h3><p>串揚げ　63m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>手羽夢中</h3><p>手羽先　132m　夜1千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>大衆 瀬崎</h3><p>もつ焼き　82m　夜2千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>や台ずし 東伏見北口駅前町</h3><p>寿司居酒屋　93m　夜3千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>ひょうたん</h3><p>焼鳥　123m　夜3千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>鶏と玉子 東伏見北口店</h3><p>鶏料理　96m　夜3千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>リトル ラック</h3><p>串揚げ　63m　夜4千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>手羽夢中</h3><p>手羽先　132m　夜1千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="西武柳沢駅 SS16 16"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>16</strong></span><span class="station-name">西武柳沢<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>16</strong></span><span class="station-name">西武柳沢<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss16.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss16.jpg" alt="西武柳沢駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Nyao148 / <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Seibuyagisawa-Sta-S.JPG">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="西武柳沢">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>やき鶏 おさ田 柳沢店</h3><p>焼鳥　29m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>やきとり にしだ場 西武柳沢店</h3><p>焼鳥　49m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>牛たんウシゴロー</h3><p>牛たん　172m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>やぎさわ酒場 夕べ屋</h3><p>居酒屋　118m　予算未掲載</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>ちゅら</h3><p>沖縄料理　240m　予算未掲載</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>会津の台所 あかべこ家</h3><p>郷土料理　271m　平均2,500円</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>やき鶏 おさ田 柳沢店</h3><p>焼鳥　29m　夜2千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>やきとり にしだ場 西武柳沢店</h3><p>焼鳥　49m　夜2千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>牛たんウシゴロー</h3><p>牛たん　172m　夜3千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>やぎさわ酒場 夕べ屋</h3><p>居酒屋　118m　予算未掲載</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>ちゅら</h3><p>沖縄料理　240m　予算未掲載</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>会津の台所 あかべこ家</h3><p>郷土料理　271m　平均2,500円</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="田無駅 SS17 17"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>17</strong></span><span class="station-name">田無<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>17</strong></span><span class="station-name">田無<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss17.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss17.jpg" alt="田無駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Nishifutsu / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Tanashi-Sta_20200802_1.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="田無">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>まるでぶ はなれ</h3><p>日本酒・海鮮　165m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>三六</h3><p>居酒屋　211m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>虎兎</h3><p>焼鳥　133m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>海人 田無店</h3><p>沖縄料理　277m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>やきとり だるまさん 田無北口店</h3><p>焼鳥　241m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>コの字酒バ コイキ</h3><p>酒場　121m　夜2〜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>まるでぶ はなれ</h3><p>日本酒・海鮮　165m　夜2千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>三六</h3><p>居酒屋　211m　夜2千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>虎兎</h3><p>焼鳥　133m　夜3千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>海人 田無店</h3><p>沖縄料理　277m　夜3千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>やきとり だるまさん 田無北口店</h3><p>焼鳥　241m　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>コの字酒バ コイキ</h3><p>酒場　121m　夜2〜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="花小金井駅 SS18 18"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>18</strong></span><span class="station-name">花小金井<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>18</strong></span><span class="station-name">花小金井<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss18.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss18.jpg" alt="花小金井駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Nyao148 / <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Hanakoganei-Sta-N.JPG">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="花小金井">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>屋台笑猿場</h3><p>おでん　137m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>モツヤキ酒場 MottO</h3><p>もつ焼き　124m　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>ささ花 花小金井</h3><p>海鮮　81m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>猿狗楽</h3><p>焼鳥　153m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>ハナコクラフトキッチン</h3><p>バル　83m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>串焼厨房 あんだんてい</h3><p>串焼き　129m　串150円〜</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>屋台笑猿場</h3><p>おでん　137m　夜2千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>モツヤキ酒場 MottO</h3><p>もつ焼き　124m　夜1千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>ささ花 花小金井</h3><p>海鮮　81m　夜3千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>猿狗楽</h3><p>焼鳥　153m　夜4千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>ハナコクラフトキッチン</h3><p>バル　83m　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>串焼厨房 あんだんてい</h3><p>串焼き　129m　串150円〜</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="小平駅 SS19 19"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>19</strong></span><span class="station-name">小平<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>19</strong></span><span class="station-name">小平<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss19.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss19.jpg" alt="小平駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：ハロー筑紫 / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Kodaira-station-south-gate_20200607.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="小平">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>大衆酒場 新参者</h3><p>大衆酒場　92m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>やきとり にしだ場 小平店</h3><p>焼鳥　51m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>鮮魚と 絆 馬もつの店</h3><p>馬もつ・鮮魚　145m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>小平肉流通センター</h3><p>ホルモン　144m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>とりとと</h3><p>居酒屋　181m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>居酒屋よりみち 小平店</h3><p>海鮮・焼鳥　89m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>大衆酒場 新参者</h3><p>大衆酒場　92m　夜2千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>やきとり にしだ場 小平店</h3><p>焼鳥　51m　夜2千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>鮮魚と 絆 馬もつの店</h3><p>馬もつ・鮮魚　145m　夜3千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>小平肉流通センター</h3><p>ホルモン　144m　夜2千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>とりとと</h3><p>居酒屋　181m　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>居酒屋よりみち 小平店</h3><p>海鮮・焼鳥　89m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="久米川駅 SS20 20"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>20</strong></span><span class="station-name">久米川<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>20</strong></span><span class="station-name">久米川<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss20.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss20.jpg" alt="久米川駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：掬茶 / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Kumegawa_Station_20160322.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="久米川">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>炉端焼き 火と影</h3><p>炉端焼き　134m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>博多肉巻き串とサワー うまたゆ</h3><p>肉巻き串　262m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>和風地酒居酒屋 蔵馬</h3><p>もつ鍋・馬肉　124m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>鶏心</h3><p>焼鳥　129m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>海人 久米川店</h3><p>沖縄料理　139m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>炉端ましかく</h3><p>炉端焼き　210m　夜4千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>炉端焼き 火と影</h3><p>炉端焼き　134m　夜4千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>博多肉巻き串とサワー うまたゆ</h3><p>肉巻き串　262m　夜4千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>和風地酒居酒屋 蔵馬</h3><p>もつ鍋・馬肉　124m　夜4千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>鶏心</h3><p>焼鳥　129m　夜3千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>海人 久米川店</h3><p>沖縄料理　139m　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>炉端ましかく</h3><p>炉端焼き　210m　夜4千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="東村山駅 SS21 21"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>21</strong></span><span class="station-name">東村山<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>21</strong></span><span class="station-name">東村山<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss21.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss21.jpg" alt="東村山駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Kaze315 / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Higashimurayama-Sta-West-Gate_202608.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="東村山">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>やきとりの扇屋 東村山店</h3><p>焼鳥　246m　夜2〜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>伊都の郷 藏</h3><p>海鮮　96m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>イカちゃん</h3><p>もんじゃ　192m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>一期一会</h3><p>鳥料理　165m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>たまゆら</h3><p>海鮮　164m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>うまいもんや 学ちゃん</h3><p>居酒屋　178m　予算未掲載</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>やきとりの扇屋 東村山店</h3><p>焼鳥　246m　夜2〜3千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>伊都の郷 藏</h3><p>海鮮　96m　夜4千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>イカちゃん</h3><p>もんじゃ　192m　夜2千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>一期一会</h3><p>鳥料理　165m　夜3千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>たまゆら</h3><p>海鮮　164m　夜4千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>うまいもんや 学ちゃん</h3><p>居酒屋　178m　予算未掲載</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="所沢駅 SS22 22"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>22</strong></span><span class="station-name">所沢<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>22</strong></span><span class="station-name">所沢<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss22.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss22.jpg" alt="所沢駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Kaijooo / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Tokorozawa_Station.2020-09-02.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="所沢">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>大衆酒場 れもん 所沢店</h3><p>牛タン・海鮮　116m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>でん傳</h3><p>おでん　235m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>モダン酒場 IRIHAI</h3><p>酒場　288m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>肉汁餃子のダンダダン 所沢店</h3><p>餃子　287m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>ひねり蛇口ハイ 大衆酒泉テルマエ 所沢泉</h3><p>大衆酒場　237m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>大衆居酒屋 とりいちず 所沢プロペ通り店</h3><p>鶏料理　駅近　サワー109円〜</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>大衆酒場 れもん 所沢店</h3><p>牛タン・海鮮　116m　夜3千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>でん傳</h3><p>おでん　235m　夜3千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>モダン酒場 IRIHAI</h3><p>酒場　288m　夜3千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>肉汁餃子のダンダダン 所沢店</h3><p>餃子　287m　夜2千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>ひねり蛇口ハイ 大衆酒泉テルマエ 所沢泉</h3><p>大衆酒場　237m　夜2千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>大衆居酒屋 とりいちず 所沢プロペ通り店</h3><p>鶏料理　駅近　サワー109円〜</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="航空公園駅 SS23 23"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>23</strong></span><span class="station-name">航空公園<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>23</strong></span><span class="station-name">航空公園<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss23.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss23.jpg" alt="航空公園駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：tokoro koko / <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Koku-koen_Station_East_-Summer2009.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="航空公園">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>大衆酒場 むらやま 航空公園店</h3><p>大衆酒場　西口徒歩1分　お通し200円</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>元気食堂 SOAR kitchen</h3><p>食堂・晩酌セット　135m　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>restaurant bar Coconut resort</h3><p>アクアリウムバー　徒歩4分　平均3,000円</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>ぎょうざの満洲 航空公園駅前店</h3><p>中華ちょい飲み　徒歩3分　夜1〜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>四季順</h3><p>中華・焼肉　徒歩3〜4分　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>BAR MAGIC SMOKE</h3><p>燻製・ウイスキーのバー　徒歩5〜6分　夜3〜4千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>大衆酒場 むらやま 航空公園店</h3><p>大衆酒場　西口徒歩1分　お通し200円</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>元気食堂 SOAR kitchen</h3><p>食堂・晩酌セット　135m　夜1千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>restaurant bar Coconut resort</h3><p>アクアリウムバー　徒歩4分　平均3,000円</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>ぎょうざの満洲 航空公園駅前店</h3><p>中華ちょい飲み　徒歩3分　夜1〜2千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>四季順</h3><p>中華・焼肉　徒歩3〜4分　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>BAR MAGIC SMOKE</h3><p>燻製・ウイスキーのバー　徒歩5〜6分　夜3〜4千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="新所沢駅 SS24 24"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>24</strong></span><span class="station-name">新所沢<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>24</strong></span><span class="station-name">新所沢<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss24.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss24.jpg" alt="新所沢駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：MaedaAkihiko / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Shin-Tokorozawa-STA_West-entrance.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="新所沢">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>大衆食堂 てんぐ大ホール 新所沢店</h3><p>大衆食堂　360m　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>串カツ田中 新所沢店</h3><p>串カツ　72m　お通し319円　夜2〜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>やきとんひなた 新所沢店</h3><p>やきとん　228m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>串焼 あき鳥</h3><p>串焼き　68m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>笑神酒場</h3><p>酒場　90m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>炭焼き酒場ル あんぽんたん</h3><p>炭焼き　220m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>大衆食堂 てんぐ大ホール 新所沢店</h3><p>大衆食堂　360m　夜1千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>串カツ田中 新所沢店</h3><p>串カツ　72m　お通し319円　夜2〜3千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>やきとんひなた 新所沢店</h3><p>やきとん　228m　夜3千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>串焼 あき鳥</h3><p>串焼き　68m　夜3千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>笑神酒場</h3><p>酒場　90m　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>炭焼き酒場ル あんぽんたん</h3><p>炭焼き　220m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="入曽駅 SS25 25"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>25</strong></span><span class="station-name">入曽<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>25</strong></span><span class="station-name">入曽<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss25.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss25.jpg" alt="入曽駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Kaze315 / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Iriso-STA_East_2025.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="入曽">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>入曽の酒場 のぼ助</h3><p>居酒屋　徒歩1〜2分　料理230円〜</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>大衆酒場タクミ</h3><p>大衆酒場　徒歩3分　夜3〜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>蕾</h3><p>焼鳥　42m　料理300円〜</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>kitchen酒場 大笑い</h3><p>焼鳥・海鮮　177m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>元気やきとり げこざる</h3><p>焼鳥　102m　予算未掲載</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>新明洞</h3><p>韓国居酒屋　徒歩6分　韓国海苔308円</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>入曽の酒場 のぼ助</h3><p>居酒屋　徒歩1〜2分　料理230円〜</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>大衆酒場タクミ</h3><p>大衆酒場　徒歩3分　夜3〜4千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>蕾</h3><p>焼鳥　42m　料理300円〜</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>kitchen酒場 大笑い</h3><p>焼鳥・海鮮　177m　夜3千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>元気やきとり げこざる</h3><p>焼鳥　102m　予算未掲載</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>新明洞</h3><p>韓国居酒屋　徒歩6分　韓国海苔308円</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="狭山市駅 SS26 26"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>26</strong></span><span class="station-name">狭山市<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>26</strong></span><span class="station-name">狭山市<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss26.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss26.jpg" alt="狭山市駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Nyao148 / <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Sayamashi-Sta-W.JPG">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="狭山市">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>蕎麦居酒屋 仁</h3><p>そば居酒屋　296m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>祇園一丁</h3><p>焼鳥　197m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>串揚げ酒場 祇園街横丁</h3><p>串揚げ　200m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>ひづき</h3><p>和食　179m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>炭十</h3><p>焼鳥　214m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>呑み処 いいかげん</h3><p>居酒屋　267m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>蕎麦居酒屋 仁</h3><p>そば居酒屋　296m　夜3千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>祇園一丁</h3><p>焼鳥　197m　夜3千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>串揚げ酒場 祇園街横丁</h3><p>串揚げ　200m　夜2千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>ひづき</h3><p>和食　179m　夜2千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>炭十</h3><p>焼鳥　214m　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>呑み処 いいかげん</h3><p>居酒屋　267m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="新狭山駅 SS27 27"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>27</strong></span><span class="station-name">新狭山<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>27</strong></span><span class="station-name">新狭山<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss27.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss27.jpg" alt="新狭山駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：MaedaAkihiko / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Shin-Sayama-STA_South.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="新狭山">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>炭火焼あぶりや 本店</h3><p>炭火焼　74m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>さつま大将</h3><p>居酒屋　132m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>炉端ふってん 総本店</h3><p>炉端焼き　291m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>居酒屋 ワイガヤ</h3><p>海鮮　133m　予算未掲載</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>村さ来 新狭山店</h3><p>居酒屋　107m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>や台ずし 新狭山駅北口町</h3><p>寿司居酒屋　111m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>炭火焼あぶりや 本店</h3><p>炭火焼　74m　夜4千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>さつま大将</h3><p>居酒屋　132m　夜3千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>炉端ふってん 総本店</h3><p>炉端焼き　291m　夜3千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>居酒屋 ワイガヤ</h3><p>海鮮　133m　予算未掲載</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>村さ来 新狭山店</h3><p>居酒屋　107m　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>や台ずし 新狭山駅北口町</h3><p>寿司居酒屋　111m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="南大塚駅 SS28 28"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>28</strong></span><span class="station-name">南大塚<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>28</strong></span><span class="station-name">南大塚<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss28.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss28.jpg" alt="南大塚駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Nyao148(talk / Contributions) at the Japanese Wikipedia / <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Minami-ootsuka_station_south.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="南大塚">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>鳥はる</h3><p>焼鳥　56m　1千円未満</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>はっちゃく</h3><p>おでん　61m　予算未掲載</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>洋風居酒屋案山子</h3><p>洋風居酒屋　121m　夜1千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>元気屋 ふってん 南大塚店</h3><p>郷土料理　236m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>てんやわんや</h3><p>居酒屋　171m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>安兵衛 南大塚駅前店</h3><p>居酒屋　182m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>鳥はる</h3><p>焼鳥　56m　1千円未満</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>はっちゃく</h3><p>おでん　61m　予算未掲載</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>洋風居酒屋案山子</h3><p>洋風居酒屋　121m　夜1千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>元気屋 ふってん 南大塚店</h3><p>郷土料理　236m　夜3千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>てんやわんや</h3><p>居酒屋　171m　夜2千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>安兵衛 南大塚駅前店</h3><p>居酒屋　182m　夜2千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li><li data-station-search="本川越駅 SS29 29"><details class="station-card" name="station">
-<summary class="station"><span class="station-code">SS <strong>29</strong></span><span class="station-name">本川越<small>駅</small></span><span class="station-meta">6軒</span><span class="chevron" aria-hidden="true">›</span></summary>
+<summary class="station"><span class="station-code">SS <strong>29</strong></span><span class="station-name">本川越<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss29.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss29.jpg" alt="本川越駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：MaedaAkihiko / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Seibu-Hon-Kawagoe-STA_PePe.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
 <section><div class="section-head shop-head"><h3>飲み屋 6軒</h3><button class="roll" type="button" data-mode="shop" data-station="本川越">サイコロを振る</button></div>
-<ol class="shops"><li class="shop"><span class="die" aria-label="サイコロの目 1">1</span><div><h3>小江戸川越 天下鳥</h3><p>焼鳥　160m　夜4千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 2">2</span><div><h3>川越横丁</h3><p>酒場　215m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 3">3</span><div><h3>川越酒場</h3><p>海鮮・牡蠣　156m　夜2千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 4">4</span><div><h3>釜飯と炉端焼き 稲ノ和 川越店</h3><p>釜飯・炉端　144m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 5">5</span><div><h3>小江戸川越 風鈴酒場</h3><p>酒場　213m　夜3千円台</p></div></li><li class="shop"><span class="die" aria-label="サイコロの目 6">6</span><div><h3>川越商店</h3><p>海鮮・炉端　123m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
+<ol class="shops"><li class="shop"><span class="die face-1" aria-label="サイコロの目 1"><i></i></span><div><h3>小江戸川越 天下鳥</h3><p>焼鳥　160m　夜4千円台</p></div></li><li class="shop"><span class="die face-2" aria-label="サイコロの目 2"><i></i><i></i></span><div><h3>川越横丁</h3><p>酒場　215m　夜2千円台</p></div></li><li class="shop"><span class="die face-3" aria-label="サイコロの目 3"><i></i><i></i><i></i></span><div><h3>川越酒場</h3><p>海鮮・牡蠣　156m　夜2千円台</p></div></li><li class="shop"><span class="die face-4" aria-label="サイコロの目 4"><i></i><i></i><i></i><i></i></span><div><h3>釜飯と炉端焼き 稲ノ和 川越店</h3><p>釜飯・炉端　144m　夜3千円台</p></div></li><li class="shop"><span class="die face-5" aria-label="サイコロの目 5"><i></i><i></i><i></i><i></i><i></i></span><div><h3>小江戸川越 風鈴酒場</h3><p>酒場　213m　夜3千円台</p></div></li><li class="shop"><span class="die face-6" aria-label="サイコロの目 6"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>川越商店</h3><p>海鮮・炉端　123m　夜3千円台</p></div></li></ol><p class="small-note">夜の予算は掲載目安です。一杯・一品の会計とは異なります。距離は掲載値です。</p></section>
 </div></details></li></ol></section><dialog id="dice-dialog" aria-labelledby="dice-title">
 <div class="dice-dialog-head"><h2 id="dice-title" tabindex="-1">サイコロ</h2><button type="button" id="close-dialog" aria-label="閉じる">×</button></div>
 <p id="dice-rule" class="dice-rule"></p>
@@ -398,7 +399,7 @@ body:has(#dice-dialog[open]) { overflow: hidden; }
 <p id="dice-result" class="dice-result" aria-live="polite">「振る」を押して決めよう。</p>
 <button type="button" id="reroll">振る</button>
 </dialog></main>
-<footer class="site-footer wrap">掲載情報の確認日：2027年1月1日。営業日・料金は訪問前に確認してください。</footer>
+<footer class="site-footer wrap">掲載情報の確認日：2027年1月1日。営業日・料金は訪問前に確認してください。<br>駅写真の出典・ライセンスは各駅の詳細内に掲載しています。</footer>
 <script>
 const physicsURL = "./dice-physics.js?v=d9d57a70ef66";
 const dialog = document.querySelector("#dice-dialog");
