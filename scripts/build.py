@@ -74,8 +74,20 @@ modal = """<dialog id="dice-dialog" aria-labelledby="dice-title">
 <path d="M137 81 L156 66 Q158 64 162 64 L210 64 Q214 64 215 69 L199 84 Z" fill="#fffdf5" stroke="#d4d2c7" stroke-width="1.2"/>
 <path d="M199 84 L215 69 L215 118 Q215 122 211 125 L199 138 Z" fill="#cbc8ba" stroke="#bab9ad" stroke-width="1.2"/>
 <rect x="136" y="80" width="64" height="62" rx="9" fill="url(#die-front)" stroke="#cbc8bb" stroke-width="1.3"/>
-<ellipse cx="183" cy="74" rx="4" ry="2" fill="#575951" opacity=".85"/>
-<ellipse cx="206" cy="101" rx="2.4" ry="4" fill="#55574e" opacity=".85"/>
+<ellipse data-top-pip="0" cx="154.8" cy="77.5" rx="3" ry="1.4"/>
+<ellipse data-top-pip="1" cx="189.5" cy="77.5" rx="3" ry="1.4"/>
+<ellipse data-top-pip="2" cx="160.1" cy="73.0" rx="3" ry="1.4"/>
+<ellipse data-top-pip="3" cx="194.9" cy="73.0" rx="3" ry="1.4"/>
+<ellipse data-top-pip="4" cx="165.5" cy="68.5" rx="3" ry="1.4"/>
+<ellipse data-top-pip="5" cx="200.2" cy="68.5" rx="3" ry="1.4"/>
+<ellipse data-top-pip="6" cx="177.5" cy="73.0" rx="3" ry="1.4"/>
+<ellipse data-side-pip="0" cx="202.5" cy="92.6" rx="1.4" ry="3.3"/>
+<ellipse data-side-pip="1" cx="211.5" cy="84.2" rx="1.4" ry="3.3"/>
+<ellipse data-side-pip="2" cx="202.5" cy="107.7" rx="1.4" ry="3.3"/>
+<ellipse data-side-pip="3" cx="211.5" cy="99.3" rx="1.4" ry="3.3"/>
+<ellipse data-side-pip="4" cx="202.5" cy="122.8" rx="1.4" ry="3.3"/>
+<ellipse data-side-pip="5" cx="211.5" cy="114.4" rx="1.4" ry="3.3"/>
+<ellipse data-side-pip="6" cx="207.0" cy="103.5" rx="1.4" ry="3.3"/>
 <circle data-pip="0" cx="150" cy="94" r="5"/>
 <circle data-pip="1" cx="186" cy="94" r="5"/>
 <circle data-pip="2" cx="150" cy="111" r="5"/>

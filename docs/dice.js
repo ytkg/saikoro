@@ -5,17 +5,25 @@ const result = document.querySelector("#dice-result");
 const reroll = document.querySelector("#reroll");
 const cube = document.querySelector("#dice-cube");
 const pips = [...document.querySelectorAll("[data-pip]")];
+const topPips = [...document.querySelectorAll("[data-top-pip]")];
+const sidePips = [...document.querySelectorAll("[data-side-pip]")];
 const faces = [[6], [0, 5], [0, 6, 5], [0, 1, 4, 5], [0, 1, 4, 5, 6], [0, 1, 2, 3, 4, 5]];
 let mode;
 let shops = [];
 let timer;
 let ticker;
 
-function showFace(number) {
-  pips.forEach((pip, i) => {
+const adjacentFaces = [[2,3], [3,1], [1,2], [1,5], [4,1], [2,4]];
+function paintFace(points, number) {
+  points.forEach((pip, i) => {
     pip.setAttribute("visibility", faces[number - 1].includes(i) ? "visible" : "hidden");
     pip.setAttribute("fill", number === 1 ? "#b83c32" : "#31382e");
   });
+}
+function showFace(number) {
+  paintFace(pips, number);
+  paintFace(topPips, adjacentFaces[number - 1][0]);
+  paintFace(sidePips, adjacentFaces[number - 1][1]);
 }
 
 function randomFace() { return 1 + Math.floor(Math.random() * 6); }
