@@ -296,14 +296,14 @@ body:has(#dice-dialog[open]) { overflow: hidden; }
 <div id="dice-scene" hidden></div>
 <svg id="dice-fallback" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<radialGradient id="ceramic" cx=".38" cy=".30" r=".76"><stop stop-color="#fdf9ed"/><stop offset=".65" stop-color="#dcd1bc"/><stop offset=".80" stop-color="#adaba0"/><stop offset=".91" stop-color="#fef8ea"/><stop offset="1" stop-color="#b7b7a9"/></radialGradient>
-<radialGradient id="inside"><stop stop-color="#e7e0d1"/><stop offset=".68" stop-color="#e2d9c8"/><stop offset="1" stop-color="#b7b5a9"/></radialGradient>
+<radialGradient id="ceramic" cx=".38" cy=".30" r=".76"><stop stop-color="#9b6b40"/><stop offset=".65" stop-color="#714324"/><stop offset=".80" stop-color="#4d2c1b"/><stop offset=".91" stop-color="#9a6542"/><stop offset="1" stop-color="#402619"/></radialGradient>
+<radialGradient id="inside"><stop stop-color="#b64231"/><stop offset=".68" stop-color="#a92b22"/><stop offset="1" stop-color="#6f1914"/></radialGradient>
 <linearGradient id="die-front"><stop stop-color="#fffdf0"/><stop offset="1" stop-color="#e3ded0"/></linearGradient>
 <filter id="soft-shadow" x="-.4" y="-.4" width="1.8" height="1.8"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
 <circle cx="172" cy="180" r="153" fill="#3d382d" opacity=".24" filter="url(#soft-shadow)"/>
-<circle cx="170" cy="169" r="152" fill="url(#ceramic)" stroke="#b2a99a" stroke-width="1"/>
-<circle cx="170" cy="169" r="136" fill="url(#inside)" stroke="#e7dfcd" stroke-width="4"/>
+<circle cx="170" cy="169" r="152" fill="url(#ceramic)" stroke="#492719" stroke-width="1"/>
+<circle cx="170" cy="169" r="136" fill="url(#inside)" stroke="#9e2b23" stroke-width="4"/>
 <g id="dice-cube">
 <rect x="140" y="142" width="70" height="70" rx="11" fill="#5a5144" opacity=".32" filter="url(#soft-shadow)" transform="translate(4 5)"/>
 <rect x="136" y="136" width="70" height="70" rx="10" fill="url(#die-front)" stroke="#c9c3b4" stroke-width="1.3"/>
@@ -321,7 +321,7 @@ body:has(#dice-dialog[open]) { overflow: hidden; }
 </dialog></main>
 <footer class="site-footer wrap">掲載情報の確認日：2027年1月1日。営業日・料金は訪問前に確認してください。</footer>
 <script>
-const physicsURL = "./dice-physics.js?v=33f98115b08a";
+const physicsURL = "./dice-physics.js?v=b4315b28ded1";
 const dialog = document.querySelector("#dice-dialog");
 const title = document.querySelector("#dice-title");
 const rule = document.querySelector("#dice-rule");
