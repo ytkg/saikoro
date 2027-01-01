@@ -21,13 +21,17 @@ def page(title, body):
 <meta name="theme-color" content="#124f47">
 <title>{esc(title)}</title>
 <meta name="description" content="西武新宿線の全29駅、各駅6軒の飲み屋をサイコロで巡る途中下車の旅。">
-<link rel="stylesheet" href="style.css">
+<style>
+{(DOCS / "style.css").read_text()}
+</style>
 </head>
 <body>
 <header class="site-header"><div class="wrap"><a href="index.html" class="brand"><span class="brand-die" aria-hidden="true">⚄</span> サイコロ途中下車の旅</a><span class="line-label">西武新宿線</span></div></header>
 <main class="wrap">{body}</main>
 <footer class="site-footer wrap">掲載情報の確認日：2027年1月1日。営業日・料金は訪問前に確認してください。</footer>
-<script src="dice.js" defer></script>
+<script>
+{(DOCS / "dice.js").read_text()}
+</script>
 </body>
 </html>
 """
