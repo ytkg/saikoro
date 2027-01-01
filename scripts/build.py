@@ -91,26 +91,27 @@ home = f"""<section id="journey-view" class="view journey-view" aria-labelledby=
 <button type="button" data-stage="stop" aria-pressed="false"><span class="stage-num">2</span><span>乗車中</span></button><span aria-hidden="true" class="stage-link"></span>
 <button type="button" data-stage="shop" aria-pressed="false"><span class="stage-num">3</span><span>途中下車</span></button>
 </div>
+<div class="trip-context" id="trip-context" hidden><span class="context-dot"></span><span id="trip-direction"></span><button type="button" class="context-change" data-stage="direction">変更</button></div>
 <div class="journey-layout">
 <div class="game-panel">
 <section class="stage-panel direction-panel" data-panel="direction">
 <p class="panel-step"><span>STEP 01</span> 電車に乗る前</p><h2>どっちに<br>向かう？</h2><div class="panel-visual">{train}</div>
 <div class="choice-rules"><div class="choice"><span class="parity">奇数</span><strong>上り</strong><small>西武新宿方面</small></div><div class="choice"><span class="parity">偶数</span><strong>下り</strong><small>本川越方面</small></div></div>
 <button type="button" class="roll big-roll" data-mode="direction"><span class="button-dice" aria-hidden="true">⚄</span> サイコロを振る <span class="go-arrow">↗</span></button>
-<p class="stage-result" data-stage-result="direction" hidden></p>
+<div class="stage-result" data-stage-result="direction" hidden><div><span class="small-result-label">サイコロの結果</span><strong></strong></div><button type="button" data-continue="direction"></button></div>
 </section>
 <section class="stage-panel stop-panel" data-panel="stop" hidden>
 <p class="panel-step"><span>STEP 02</span> 駅が近づいたら</p><h2>この駅で<br>降りる？</h2><div class="panel-visual stop-visual"><svg viewBox="0 0 230 190" aria-hidden="true"><circle cx="115" cy="95" r="81" fill="#f6dc55"/><path d="M20 162H210" stroke="#242142" stroke-width="4" stroke-linecap="round"/><rect x="55" y="24" width="120" height="137" rx="17" fill="#fcf7ee" stroke="#242142" stroke-width="4"/><rect x="65" y="38" width="47" height="103" rx="7" fill="#ded9f8" stroke="#242142" stroke-width="3"/><rect x="118" y="38" width="47" height="103" rx="7" fill="#ded9f8" stroke="#242142" stroke-width="3"/><path d="M74 91h28m26 0h28" stroke="#242142" stroke-width="4" stroke-linecap="round"/><path d="M25 110H4l9-9m-9 9 9 9M205 110h21l-9-9m9 9-9 9" stroke="#242142" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(157 10) rotate(14 27 27)"><rect x="0" y="0" width="54" height="54" rx="10" fill="#fff9ea" stroke="#242142" stroke-width="3"/><g fill="#242142"><circle cx="15" cy="15" r="4"/><circle cx="39" cy="39" r="4"/><circle cx="27" cy="27" r="4"/></g></g></svg></div>
 <div class="choice-rules"><div class="choice"><span class="parity">奇数</span><strong>降りる</strong><small>ちょっと寄り道</small></div><div class="choice"><span class="parity">偶数</span><strong>通過</strong><small>次の駅へ</small></div></div>
 <button type="button" class="roll big-roll" data-mode="stop"><span class="button-dice" aria-hidden="true">⚄</span> サイコロを振る <span class="go-arrow">↗</span></button>
-<p class="stage-result" data-stage-result="stop" hidden></p>
+<div class="stage-result" data-stage-result="stop" hidden><div><span class="small-result-label">サイコロの結果</span><strong></strong></div><button type="button" data-continue="stop"></button></div>
 </section>
 <section class="stage-panel shop-panel" data-panel="shop" hidden>
 <p class="panel-step"><span>STEP 03</span> 降りた駅で</p><h2>どの店で<br>飲もう？</h2><div class="panel-visual pub-visual"><svg viewBox="0 0 230 190" aria-hidden="true"><circle cx="115" cy="92" r="77" fill="#f9df8e"/><path d="M49 59h132v105H49z" fill="#f9f2e6" stroke="#242142" stroke-width="4" stroke-linejoin="round"/><path d="M43 58l17-25h110l17 25z" fill="#e8765e" stroke="#242142" stroke-width="4" stroke-linejoin="round"/><path d="M48 64h134v40H48z" fill="#343f83" stroke="#242142" stroke-width="3"/><path d="M93 104V64m44 40V64" stroke="#f9f2e6" stroke-width="3"/><circle cx="115" cy="84" r="11" fill="#f9df8e"/><path d="M98 164v-50h34v50" stroke="#242142" stroke-width="3" fill="#ded9f8"/><ellipse cx="55" cy="112" rx="14" ry="22" fill="#f08368" stroke="#242142" stroke-width="2"/><path d="M45 108h20m-20 8h20" stroke="#f9f2e6" stroke-width="2"/><g transform="translate(162 9) rotate(14 26 26)"><rect x="0" y="0" width="52" height="52" rx="10" fill="#fff9ea" stroke="#242142" stroke-width="3"/><g fill="#242142"><circle cx="14" cy="14" r="4"/><circle cx="38" cy="14" r="4"/><circle cx="14" cy="26" r="4"/><circle cx="38" cy="26" r="4"/><circle cx="14" cy="38" r="4"/><circle cx="38" cy="38" r="4"/></g></g></svg></div>
 <label class="station-picker"><span>降りた駅を選ぶ</span><select id="trip-station"><option value="">駅を選択してください</option>{station_options}</select></label>
-<div id="trip-station-content" hidden></div>
-<p class="stage-result" data-stage-result="shop" hidden></p>
+<div class="stage-result" data-stage-result="shop" hidden><div><span class="small-result-label">サイコロの結果</span><strong></strong></div><button type="button" data-continue="shop"></button></div>
 <button type="button" id="restart-trip" class="restart" hidden>次の電車に乗る →</button>
+<div id="trip-station-content" hidden></div>
 </section>
 </div>
 <aside class="trip-aside"><p class="section-kicker">THE RULES</p><h2>今日のルール</h2><ol><li><b>1</b><div>電車に乗る前<span>上りか下りかを決める</span></div></li><li><b>2</b><div>一駅ずつ運試し<span>奇数なら降りる、偶数なら通過</span></div></li><li><b>3</b><div>降りたら次の一杯<span>6軒のお店をサイコロで選ぶ</span></div></li></ol><p class="aside-line">SS01 西武新宿 <span></span> SS29 本川越</p><button class="text-button" type="button" data-view="guide">全29駅のお店を見る ↗</button></aside>
@@ -146,7 +147,7 @@ modal = """<dialog id="dice-dialog" aria-labelledby="dice-title">
 <circle data-pip="6" cx="171" cy="171" r="7"/>
 </g>
 </svg></div>
-<p id="dice-result" class="dice-result" aria-live="polite">「振る」を押して決めよう。</p>
+<div id="dice-result" class="dice-result" aria-live="polite">「振る」を押して決めよう。</div>
 <button type="button" id="next-stage" hidden></button>
 <button type="button" id="reroll">振る</button>
 </dialog>"""

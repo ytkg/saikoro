@@ -193,6 +193,23 @@ body{background:#f2f1fa;padding-bottom:88px}
 
 #trip-station-content .shop-head{margin-top:0}
 #trip-station-content .photo{margin-top:13px}
+/* The result is an action, not just a message. Keep it visible after closing the dialog. */
+.trip-context{display:flex;align-items:center;gap:8px;padding:9px 13px;background:#fffdfa;border:1px solid #d9d8ea;border-radius:13px;font-size:12px;font-weight:700;margin:0 0 15px;color:#383b67}
+.context-dot{width:9px;height:9px;border-radius:50%;background:#6573cf;box-shadow:0 0 0 3px #e3e2ff}
+.context-change{margin-left:auto;border:0;background:transparent;color:var(--accent);font-size:12px;font-weight:800;min-height:29px;padding:2px 8px;border-radius:8px}
+.stage-result{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#ffffff2e;border:1px solid #ffffff5e;padding:11px 12px;border-radius:14px}
+.stage-result>div{min-width:0;flex:1}.small-result-label{display:block;font-size:10px;font-weight:650;opacity:.9;margin-bottom:3px}
+.stage-result strong{display:block;font-size:15px;line-height:1.3;font-weight:850;overflow-wrap:anywhere}
+.stage-result button{border:0;background:#fffdfa;color:var(--ink);font-weight:800;white-space:nowrap;font-size:12px;border-radius:999px;padding:8px 10px;min-height:39px}
+.stop-panel .stage-result,.shop-panel .stage-result{background:#fffdfa9c;border-color:#ffffffa0}
+.shop-panel .stage-result{margin:0 0 10px}
+.restart{margin:0 0 13px;background:#293d30;color:#fff}
+#dice-result.revealed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 9px;align-items:center;text-align:left;padding:12px;animation:reveal .22s ease-out}
+.result-number{display:grid;place-items:center;color:#fffdf8;background:#343f83;border-radius:10px;min-width:62px;min-height:41px;padding:6px 7px;font-size:14px;line-height:1.15;font-weight:850}
+#dice-result.revealed strong{font-size:clamp(16px,4.5vw,20px);font-weight:850;line-height:1.3;overflow-wrap:anywhere}
+#dice-result.revealed small{grid-column:2;font-size:12px;font-weight:600;color:#5a5135}
+@keyframes reveal{from{opacity:.25;transform:translateY(4px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#dice-result.revealed{animation:none}}
 
 </style>
 </head>
@@ -205,6 +222,7 @@ body{background:#f2f1fa;padding-bottom:88px}
 <button type="button" data-stage="stop" aria-pressed="false"><span class="stage-num">2</span><span>乗車中</span></button><span aria-hidden="true" class="stage-link"></span>
 <button type="button" data-stage="shop" aria-pressed="false"><span class="stage-num">3</span><span>途中下車</span></button>
 </div>
+<div class="trip-context" id="trip-context" hidden><span class="context-dot"></span><span id="trip-direction"></span><button type="button" class="context-change" data-stage="direction">変更</button></div>
 <div class="journey-layout">
 <div class="game-panel">
 <section class="stage-panel direction-panel" data-panel="direction">
@@ -236,20 +254,20 @@ body{background:#f2f1fa;padding-bottom:88px}
 </svg></div>
 <div class="choice-rules"><div class="choice"><span class="parity">奇数</span><strong>上り</strong><small>西武新宿方面</small></div><div class="choice"><span class="parity">偶数</span><strong>下り</strong><small>本川越方面</small></div></div>
 <button type="button" class="roll big-roll" data-mode="direction"><span class="button-dice" aria-hidden="true">⚄</span> サイコロを振る <span class="go-arrow">↗</span></button>
-<p class="stage-result" data-stage-result="direction" hidden></p>
+<div class="stage-result" data-stage-result="direction" hidden><div><span class="small-result-label">サイコロの結果</span><strong></strong></div><button type="button" data-continue="direction"></button></div>
 </section>
 <section class="stage-panel stop-panel" data-panel="stop" hidden>
 <p class="panel-step"><span>STEP 02</span> 駅が近づいたら</p><h2>この駅で<br>降りる？</h2><div class="panel-visual stop-visual"><svg viewBox="0 0 230 190" aria-hidden="true"><circle cx="115" cy="95" r="81" fill="#f6dc55"/><path d="M20 162H210" stroke="#242142" stroke-width="4" stroke-linecap="round"/><rect x="55" y="24" width="120" height="137" rx="17" fill="#fcf7ee" stroke="#242142" stroke-width="4"/><rect x="65" y="38" width="47" height="103" rx="7" fill="#ded9f8" stroke="#242142" stroke-width="3"/><rect x="118" y="38" width="47" height="103" rx="7" fill="#ded9f8" stroke="#242142" stroke-width="3"/><path d="M74 91h28m26 0h28" stroke="#242142" stroke-width="4" stroke-linecap="round"/><path d="M25 110H4l9-9m-9 9 9 9M205 110h21l-9-9m9 9-9 9" stroke="#242142" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(157 10) rotate(14 27 27)"><rect x="0" y="0" width="54" height="54" rx="10" fill="#fff9ea" stroke="#242142" stroke-width="3"/><g fill="#242142"><circle cx="15" cy="15" r="4"/><circle cx="39" cy="39" r="4"/><circle cx="27" cy="27" r="4"/></g></g></svg></div>
 <div class="choice-rules"><div class="choice"><span class="parity">奇数</span><strong>降りる</strong><small>ちょっと寄り道</small></div><div class="choice"><span class="parity">偶数</span><strong>通過</strong><small>次の駅へ</small></div></div>
 <button type="button" class="roll big-roll" data-mode="stop"><span class="button-dice" aria-hidden="true">⚄</span> サイコロを振る <span class="go-arrow">↗</span></button>
-<p class="stage-result" data-stage-result="stop" hidden></p>
+<div class="stage-result" data-stage-result="stop" hidden><div><span class="small-result-label">サイコロの結果</span><strong></strong></div><button type="button" data-continue="stop"></button></div>
 </section>
 <section class="stage-panel shop-panel" data-panel="shop" hidden>
 <p class="panel-step"><span>STEP 03</span> 降りた駅で</p><h2>どの店で<br>飲もう？</h2><div class="panel-visual pub-visual"><svg viewBox="0 0 230 190" aria-hidden="true"><circle cx="115" cy="92" r="77" fill="#f9df8e"/><path d="M49 59h132v105H49z" fill="#f9f2e6" stroke="#242142" stroke-width="4" stroke-linejoin="round"/><path d="M43 58l17-25h110l17 25z" fill="#e8765e" stroke="#242142" stroke-width="4" stroke-linejoin="round"/><path d="M48 64h134v40H48z" fill="#343f83" stroke="#242142" stroke-width="3"/><path d="M93 104V64m44 40V64" stroke="#f9f2e6" stroke-width="3"/><circle cx="115" cy="84" r="11" fill="#f9df8e"/><path d="M98 164v-50h34v50" stroke="#242142" stroke-width="3" fill="#ded9f8"/><ellipse cx="55" cy="112" rx="14" ry="22" fill="#f08368" stroke="#242142" stroke-width="2"/><path d="M45 108h20m-20 8h20" stroke="#f9f2e6" stroke-width="2"/><g transform="translate(162 9) rotate(14 26 26)"><rect x="0" y="0" width="52" height="52" rx="10" fill="#fff9ea" stroke="#242142" stroke-width="3"/><g fill="#242142"><circle cx="14" cy="14" r="4"/><circle cx="38" cy="14" r="4"/><circle cx="14" cy="26" r="4"/><circle cx="38" cy="26" r="4"/><circle cx="14" cy="38" r="4"/><circle cx="38" cy="38" r="4"/></g></g></svg></div>
 <label class="station-picker"><span>降りた駅を選ぶ</span><select id="trip-station"><option value="">駅を選択してください</option><option value="ss01">SS01　西武新宿駅</option><option value="ss02">SS02　高田馬場駅</option><option value="ss03">SS03　下落合駅</option><option value="ss04">SS04　中井駅</option><option value="ss05">SS05　新井薬師前駅</option><option value="ss06">SS06　沼袋駅</option><option value="ss07">SS07　野方駅</option><option value="ss08">SS08　都立家政駅</option><option value="ss09">SS09　鷺ノ宮駅</option><option value="ss10">SS10　下井草駅</option><option value="ss11">SS11　井荻駅</option><option value="ss12">SS12　上井草駅</option><option value="ss13">SS13　上石神井駅</option><option value="ss14">SS14　武蔵関駅</option><option value="ss15">SS15　東伏見駅</option><option value="ss16">SS16　西武柳沢駅</option><option value="ss17">SS17　田無駅</option><option value="ss18">SS18　花小金井駅</option><option value="ss19">SS19　小平駅</option><option value="ss20">SS20　久米川駅</option><option value="ss21">SS21　東村山駅</option><option value="ss22">SS22　所沢駅</option><option value="ss23">SS23　航空公園駅</option><option value="ss24">SS24　新所沢駅</option><option value="ss25">SS25　入曽駅</option><option value="ss26">SS26　狭山市駅</option><option value="ss27">SS27　新狭山駅</option><option value="ss28">SS28　南大塚駅</option><option value="ss29">SS29　本川越駅</option></select></label>
-<div id="trip-station-content" hidden></div>
-<p class="stage-result" data-stage-result="shop" hidden></p>
+<div class="stage-result" data-stage-result="shop" hidden><div><span class="small-result-label">サイコロの結果</span><strong></strong></div><button type="button" data-continue="shop"></button></div>
 <button type="button" id="restart-trip" class="restart" hidden>次の電車に乗る →</button>
+<div id="trip-station-content" hidden></div>
 </section>
 </div>
 <aside class="trip-aside"><p class="section-kicker">THE RULES</p><h2>今日のルール</h2><ol><li><b>1</b><div>電車に乗る前<span>上りか下りかを決める</span></div></li><li><b>2</b><div>一駅ずつ運試し<span>奇数なら降りる、偶数なら通過</span></div></li><li><b>3</b><div>降りたら次の一杯<span>6軒のお店をサイコロで選ぶ</span></div></li></ol><p class="aside-line">SS01 西武新宿 <span></span> SS29 本川越</p><button class="text-button" type="button" data-view="guide">全29駅のお店を見る ↗</button></aside>
@@ -455,7 +473,7 @@ body{background:#f2f1fa;padding-bottom:88px}
 <circle data-pip="6" cx="171" cy="171" r="7"/>
 </g>
 </svg></div>
-<p id="dice-result" class="dice-result" aria-live="polite">「振る」を押して決めよう。</p>
+<div id="dice-result" class="dice-result" aria-live="polite">「振る」を押して決めよう。</div>
 <button type="button" id="next-stage" hidden></button>
 <button type="button" id="reroll">振る</button>
 </dialog></main>
@@ -488,23 +506,40 @@ function cancel() {
   cube.classList.remove("rolling", "ready");
   physics?.cancel();
 }
+function choiceFor(kind, face, options = []) {
+  if (kind === "direction") return face % 2 ? "上り（西武新宿方面）" : "下り（本川越方面）";
+  if (kind === "stop") return face % 2 ? "この駅で降りる" : "この駅は通過";
+  return options[face-1]?.querySelector("h3")?.textContent ?? "";
+}
+function nextLabel(kind, face) {
+  return kind === "direction" ? "乗車中へ →" : kind === "stop" ? (face % 2 ? "お店を決める →" : "次の駅へ →") : "お店を確認する →";
+}
 function finish(face) {
-  let choice;
-  if (mode === "direction") choice = face % 2 ? "上り（西武新宿方面）" : "下り（本川越方面）";
-  else if (mode === "stop") choice = face % 2 ? "この駅で降りる" : "この駅は通過";
-  else {
-    shops[face - 1].classList.add("selected");
-    choice = shops[face - 1].querySelector("h3").textContent;
-  }
+  const choice = choiceFor(mode, face, shops);
+  if (mode === "shop") shops.forEach((shop,i)=>shop.classList.toggle("selected",i===face-1));
   lastFace = face;
-  result.textContent = face + " の目　" + choice;
-  const summary = document.querySelector(`[data-stage-result="${mode}"]`);
-  if (mode !== "shop" || activeStation === tripContent) {
-    summary.textContent = "前回の結果： " + choice;
-    summary.hidden = false;
-    if (mode === "shop") document.querySelector("#restart-trip").hidden = false;
+  const number = document.createElement("span");
+  number.className = "result-number";
+  number.textContent = face + " の目　";
+  const heading = document.createElement("strong");
+  heading.textContent = choice;
+  result.replaceChildren(number, heading);
+  if (mode === "shop") {
+    const detail = document.createElement("small");
+    detail.textContent = shops[face-1].querySelector("p").textContent;
+    result.append(detail);
   }
-  nextStage.textContent = mode === "direction" ? "乗車中へ →" : mode === "stop" ? (face % 2 ? "お店を決める →" : "次の駅へ →") : "お店を確認する →";
+  result.classList.add("revealed");
+  if (mode !== "shop" || activeStation === tripContent) {
+    if (mode === "direction") progress.stop = null;
+    if (mode !== "shop") {
+      progress.shop = null; progress.station = ""; tripStation.value = ""; showStation();
+    }
+    progress[mode] = face;
+    renderProgress();
+    saveProgress();
+  }
+  nextStage.textContent = nextLabel(mode, face);
   nextStage.hidden = false;
   reroll.disabled = false;
   reroll.textContent = "もう一度振る";
@@ -545,6 +580,7 @@ async function prepare() {
   fallback.removeAttribute("hidden");
   cube.classList.add("ready");
   showFace(1);
+  result.classList.remove("revealed");
   result.textContent="「振る」を押して決めよう。";
   reroll.disabled=false;
   reroll.textContent="振る";
@@ -572,8 +608,8 @@ async function roll() {
   reroll.textContent="振っています…";
   nextStage.hidden=true;
   lastFace=null;
+  result.classList.remove("revealed");
   result.textContent="サイコロを振っています…";
-  shops.forEach(shop=>shop.classList.remove("selected"));
   const reduced=reducedMotion();
   if(reduced) {fallbackRoll(token,true);return}
   try {
@@ -604,9 +640,8 @@ nextStage.addEventListener("click", () => {
   if (!lastFace) return;
   const face = lastFace;
   dialog.close();
-  if (mode === "direction") { setView("journey"); setStage("stop"); }
-  else if (mode === "stop" && face % 2) { setView("journey"); setStage("shop"); }
-  else if (mode === "shop") shops[face-1]?.scrollIntoView({block:"center",behavior:reducedMotion()?"instant":"smooth"});
+  continueTrip(mode, face, shops);
+
 });
 reroll.addEventListener("click", roll);
 document.querySelector("#close-dialog").addEventListener("click", () => dialog.close());
@@ -631,44 +666,95 @@ search.addEventListener("input", () => {
   document.querySelector("#station-empty").hidden = shown !== 0;
 });
 
-// The trip and the station guide are separate views; any phase can be selected directly.
+// Keep only this tab's progress, so a refresh won't interrupt the trip.
 const tripStation = document.querySelector("#trip-station");
 const tripContent = document.querySelector("#trip-station-content");
+const freshProgress = () => ({stage:"direction",view:"journey",direction:null,stop:null,shop:null,station:""});
+const isFace = face => Number.isInteger(face) && face >= 1 && face <= 6;
+function readProgress() {
+  const defaults = freshProgress();
+  try {
+    const p = JSON.parse(sessionStorage.getItem("saikoro-trip-v1") || "{}");
+    if (["direction","stop","shop"].includes(p.stage)) defaults.stage = p.stage;
+    if (["journey","guide"].includes(p.view)) defaults.view = p.view;
+    for (const name of ["direction","stop","shop"]) if (isFace(p[name])) defaults[name] = p[name];
+    if (stations.some(s=>s.dataset.stationId === p.station)) defaults.station = p.station;
+    else defaults.shop = null;
+  } catch {}
+  return defaults;
+}
+let progress = readProgress();
+function saveProgress() {
+  try { sessionStorage.setItem("saikoro-trip-v1", JSON.stringify(progress)); } catch {}
+}
+function renderProgress() {
+  const onTrip = [...tripContent.querySelectorAll(".shop")];
+  document.querySelectorAll(".stage-result").forEach(box => {
+    const kind = box.dataset.stageResult;
+    const face = progress[kind];
+    const choice = isFace(face) ? choiceFor(kind, face, onTrip) : "";
+    box.hidden = !choice;
+    box.querySelector("strong").textContent = choice;
+    box.querySelector("button").textContent = choice ? nextLabel(kind, face) : "";
+  });
+  onTrip.forEach((shop,i) => shop.classList.toggle("selected", i+1 === progress.shop));
+  document.querySelector("#restart-trip").hidden = !progress.shop || !progress.station;
+  document.querySelector("#trip-context").hidden = !progress.direction || progress.stage === "direction";
+  document.querySelector("#trip-direction").textContent = progress.direction ? "今回の進行方向：" + choiceFor("direction", progress.direction) : "";
+}
 function setView(view) {
+  progress.view = view;
   document.querySelector("#journey-view").hidden = view !== "journey";
   document.querySelector("#guide-view").hidden = view !== "guide";
   document.querySelectorAll(".app-nav [data-view]").forEach(button => {
     if (button.dataset.view === view) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   });
-  window.scrollTo(0,0);
+  saveProgress(); window.scrollTo(0,0);
 }
 function setStage(stage) {
+  progress.stage = stage;
   document.querySelectorAll("[data-panel]").forEach(panel => panel.hidden = panel.dataset.panel !== stage);
-  document.querySelectorAll("[data-stage]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.stage === stage)));
-  window.scrollTo(0,0);
+  document.querySelectorAll(".stage-nav [data-stage]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.stage === stage)));
+  renderProgress(); saveProgress(); window.scrollTo(0,0);
 }
-document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click",()=>setView(button.dataset.view)));
-document.querySelectorAll("[data-stage]").forEach(button => button.addEventListener("click",()=>setStage(button.dataset.stage)));
-tripStation.addEventListener("change", () => {
+function continueTrip(kind, face, options = [...tripContent.querySelectorAll(".shop")]) {
+  if (kind === "direction") { setView("journey"); setStage("stop"); }
+  else if (kind === "stop" && face % 2) { setView("journey"); setStage("shop"); }
+  else if (kind === "shop") options[face-1]?.scrollIntoView({block:"center",behavior:reducedMotion()?"instant":"smooth"});
+  else if (kind === "stop") document.querySelector('[data-panel="stop"] .roll').focus({preventScroll:true});
+}
+function showStation() {
   const station = stations.find(s => s.dataset.stationId === tripStation.value);
   tripContent.replaceChildren();
   tripContent.hidden = !station;
-  document.querySelector('[data-stage-result="shop"]').hidden = true;
-  document.querySelector("#restart-trip").hidden = true;
   if (station) {
     const content = station.querySelector(".station-content").cloneNode(true);
     content.querySelectorAll(".selected").forEach(shop=>shop.classList.remove("selected"));
     content.prepend(content.querySelector("section"));
     tripContent.append(content);
   }
+}
+document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click",()=>setView(button.dataset.view)));
+document.querySelectorAll("[data-stage]").forEach(button => button.addEventListener("click",()=>setStage(button.dataset.stage)));
+document.querySelectorAll("[data-continue]").forEach(button => button.addEventListener("click", () => {
+  const kind = button.dataset.continue;
+  if (isFace(progress[kind])) continueTrip(kind, progress[kind]);
+}));
+tripStation.addEventListener("change", () => {
+  progress.station = tripStation.value;
+  progress.shop = null;
+  showStation(); renderProgress(); saveProgress();
 });
 document.querySelector("#restart-trip").addEventListener("click", () => {
-  document.querySelectorAll(".stage-result").forEach(result => result.hidden = true);
+  progress = freshProgress();
   tripStation.value = "";
-  tripStation.dispatchEvent(new Event("change"));
-  setStage("direction");
+  showStation(); setView("journey"); setStage("direction");
 });
+tripStation.value = progress.station;
+showStation();
+setView(progress.view);
+setStage(progress.stage);
 
 </script>
 </body>

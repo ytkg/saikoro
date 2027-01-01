@@ -184,3 +184,20 @@ body{background:#f2f1fa;padding-bottom:88px}
 
 #trip-station-content .shop-head{margin-top:0}
 #trip-station-content .photo{margin-top:13px}
+/* The result is an action, not just a message. Keep it visible after closing the dialog. */
+.trip-context{display:flex;align-items:center;gap:8px;padding:9px 13px;background:#fffdfa;border:1px solid #d9d8ea;border-radius:13px;font-size:12px;font-weight:700;margin:0 0 15px;color:#383b67}
+.context-dot{width:9px;height:9px;border-radius:50%;background:#6573cf;box-shadow:0 0 0 3px #e3e2ff}
+.context-change{margin-left:auto;border:0;background:transparent;color:var(--accent);font-size:12px;font-weight:800;min-height:29px;padding:2px 8px;border-radius:8px}
+.stage-result{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#ffffff2e;border:1px solid #ffffff5e;padding:11px 12px;border-radius:14px}
+.stage-result>div{min-width:0;flex:1}.small-result-label{display:block;font-size:10px;font-weight:650;opacity:.9;margin-bottom:3px}
+.stage-result strong{display:block;font-size:15px;line-height:1.3;font-weight:850;overflow-wrap:anywhere}
+.stage-result button{border:0;background:#fffdfa;color:var(--ink);font-weight:800;white-space:nowrap;font-size:12px;border-radius:999px;padding:8px 10px;min-height:39px}
+.stop-panel .stage-result,.shop-panel .stage-result{background:#fffdfa9c;border-color:#ffffffa0}
+.shop-panel .stage-result{margin:0 0 10px}
+.restart{margin:0 0 13px;background:#293d30;color:#fff}
+#dice-result.revealed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 9px;align-items:center;text-align:left;padding:12px;animation:reveal .22s ease-out}
+.result-number{display:grid;place-items:center;color:#fffdf8;background:#343f83;border-radius:10px;min-width:62px;min-height:41px;padding:6px 7px;font-size:14px;line-height:1.15;font-weight:850}
+#dice-result.revealed strong{font-size:clamp(16px,4.5vw,20px);font-weight:850;line-height:1.3;overflow-wrap:anywhere}
+#dice-result.revealed small{grid-column:2;font-size:12px;font-weight:600;color:#5a5135}
+@keyframes reveal{from{opacity:.25;transform:translateY(4px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#dice-result.revealed{animation:none}}

@@ -23,23 +23,40 @@ function cancel() {
   cube.classList.remove("rolling", "ready");
   physics?.cancel();
 }
+function choiceFor(kind, face, options = []) {
+  if (kind === "direction") return face % 2 ? "上り（西武新宿方面）" : "下り（本川越方面）";
+  if (kind === "stop") return face % 2 ? "この駅で降りる" : "この駅は通過";
+  return options[face-1]?.querySelector("h3")?.textContent ?? "";
+}
+function nextLabel(kind, face) {
+  return kind === "direction" ? "乗車中へ →" : kind === "stop" ? (face % 2 ? "お店を決める →" : "次の駅へ →") : "お店を確認する →";
+}
 function finish(face) {
-  let choice;
-  if (mode === "direction") choice = face % 2 ? "上り（西武新宿方面）" : "下り（本川越方面）";
-  else if (mode === "stop") choice = face % 2 ? "この駅で降りる" : "この駅は通過";
-  else {
-    shops[face - 1].classList.add("selected");
-    choice = shops[face - 1].querySelector("h3").textContent;
-  }
+  const choice = choiceFor(mode, face, shops);
+  if (mode === "shop") shops.forEach((shop,i)=>shop.classList.toggle("selected",i===face-1));
   lastFace = face;
-  result.textContent = face + " の目　" + choice;
-  const summary = document.querySelector(`[data-stage-result="${mode}"]`);
-  if (mode !== "shop" || activeStation === tripContent) {
-    summary.textContent = "前回の結果： " + choice;
-    summary.hidden = false;
-    if (mode === "shop") document.querySelector("#restart-trip").hidden = false;
+  const number = document.createElement("span");
+  number.className = "result-number";
+  number.textContent = face + " の目　";
+  const heading = document.createElement("strong");
+  heading.textContent = choice;
+  result.replaceChildren(number, heading);
+  if (mode === "shop") {
+    const detail = document.createElement("small");
+    detail.textContent = shops[face-1].querySelector("p").textContent;
+    result.append(detail);
   }
-  nextStage.textContent = mode === "direction" ? "乗車中へ →" : mode === "stop" ? (face % 2 ? "お店を決める →" : "次の駅へ →") : "お店を確認する →";
+  result.classList.add("revealed");
+  if (mode !== "shop" || activeStation === tripContent) {
+    if (mode === "direction") progress.stop = null;
+    if (mode !== "shop") {
+      progress.shop = null; progress.station = ""; tripStation.value = ""; showStation();
+    }
+    progress[mode] = face;
+    renderProgress();
+    saveProgress();
+  }
+  nextStage.textContent = nextLabel(mode, face);
   nextStage.hidden = false;
   reroll.disabled = false;
   reroll.textContent = "もう一度振る";
@@ -80,6 +97,7 @@ async function prepare() {
   fallback.removeAttribute("hidden");
   cube.classList.add("ready");
   showFace(1);
+  result.classList.remove("revealed");
   result.textContent="「振る」を押して決めよう。";
   reroll.disabled=false;
   reroll.textContent="振る";
@@ -107,8 +125,8 @@ async function roll() {
   reroll.textContent="振っています…";
   nextStage.hidden=true;
   lastFace=null;
+  result.classList.remove("revealed");
   result.textContent="サイコロを振っています…";
-  shops.forEach(shop=>shop.classList.remove("selected"));
   const reduced=reducedMotion();
   if(reduced) {fallbackRoll(token,true);return}
   try {
@@ -139,9 +157,8 @@ nextStage.addEventListener("click", () => {
   if (!lastFace) return;
   const face = lastFace;
   dialog.close();
-  if (mode === "direction") { setView("journey"); setStage("stop"); }
-  else if (mode === "stop" && face % 2) { setView("journey"); setStage("shop"); }
-  else if (mode === "shop") shops[face-1]?.scrollIntoView({block:"center",behavior:reducedMotion()?"instant":"smooth"});
+  continueTrip(mode, face, shops);
+
 });
 reroll.addEventListener("click", roll);
 document.querySelector("#close-dialog").addEventListener("click", () => dialog.close());
@@ -166,41 +183,92 @@ search.addEventListener("input", () => {
   document.querySelector("#station-empty").hidden = shown !== 0;
 });
 
-// The trip and the station guide are separate views; any phase can be selected directly.
+// Keep only this tab's progress, so a refresh won't interrupt the trip.
 const tripStation = document.querySelector("#trip-station");
 const tripContent = document.querySelector("#trip-station-content");
+const freshProgress = () => ({stage:"direction",view:"journey",direction:null,stop:null,shop:null,station:""});
+const isFace = face => Number.isInteger(face) && face >= 1 && face <= 6;
+function readProgress() {
+  const defaults = freshProgress();
+  try {
+    const p = JSON.parse(sessionStorage.getItem("saikoro-trip-v1") || "{}");
+    if (["direction","stop","shop"].includes(p.stage)) defaults.stage = p.stage;
+    if (["journey","guide"].includes(p.view)) defaults.view = p.view;
+    for (const name of ["direction","stop","shop"]) if (isFace(p[name])) defaults[name] = p[name];
+    if (stations.some(s=>s.dataset.stationId === p.station)) defaults.station = p.station;
+    else defaults.shop = null;
+  } catch {}
+  return defaults;
+}
+let progress = readProgress();
+function saveProgress() {
+  try { sessionStorage.setItem("saikoro-trip-v1", JSON.stringify(progress)); } catch {}
+}
+function renderProgress() {
+  const onTrip = [...tripContent.querySelectorAll(".shop")];
+  document.querySelectorAll(".stage-result").forEach(box => {
+    const kind = box.dataset.stageResult;
+    const face = progress[kind];
+    const choice = isFace(face) ? choiceFor(kind, face, onTrip) : "";
+    box.hidden = !choice;
+    box.querySelector("strong").textContent = choice;
+    box.querySelector("button").textContent = choice ? nextLabel(kind, face) : "";
+  });
+  onTrip.forEach((shop,i) => shop.classList.toggle("selected", i+1 === progress.shop));
+  document.querySelector("#restart-trip").hidden = !progress.shop || !progress.station;
+  document.querySelector("#trip-context").hidden = !progress.direction || progress.stage === "direction";
+  document.querySelector("#trip-direction").textContent = progress.direction ? "今回の進行方向：" + choiceFor("direction", progress.direction) : "";
+}
 function setView(view) {
+  progress.view = view;
   document.querySelector("#journey-view").hidden = view !== "journey";
   document.querySelector("#guide-view").hidden = view !== "guide";
   document.querySelectorAll(".app-nav [data-view]").forEach(button => {
     if (button.dataset.view === view) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   });
-  window.scrollTo(0,0);
+  saveProgress(); window.scrollTo(0,0);
 }
 function setStage(stage) {
+  progress.stage = stage;
   document.querySelectorAll("[data-panel]").forEach(panel => panel.hidden = panel.dataset.panel !== stage);
-  document.querySelectorAll("[data-stage]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.stage === stage)));
-  window.scrollTo(0,0);
+  document.querySelectorAll(".stage-nav [data-stage]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.stage === stage)));
+  renderProgress(); saveProgress(); window.scrollTo(0,0);
 }
-document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click",()=>setView(button.dataset.view)));
-document.querySelectorAll("[data-stage]").forEach(button => button.addEventListener("click",()=>setStage(button.dataset.stage)));
-tripStation.addEventListener("change", () => {
+function continueTrip(kind, face, options = [...tripContent.querySelectorAll(".shop")]) {
+  if (kind === "direction") { setView("journey"); setStage("stop"); }
+  else if (kind === "stop" && face % 2) { setView("journey"); setStage("shop"); }
+  else if (kind === "shop") options[face-1]?.scrollIntoView({block:"center",behavior:reducedMotion()?"instant":"smooth"});
+  else if (kind === "stop") document.querySelector('[data-panel="stop"] .roll').focus({preventScroll:true});
+}
+function showStation() {
   const station = stations.find(s => s.dataset.stationId === tripStation.value);
   tripContent.replaceChildren();
   tripContent.hidden = !station;
-  document.querySelector('[data-stage-result="shop"]').hidden = true;
-  document.querySelector("#restart-trip").hidden = true;
   if (station) {
     const content = station.querySelector(".station-content").cloneNode(true);
     content.querySelectorAll(".selected").forEach(shop=>shop.classList.remove("selected"));
     content.prepend(content.querySelector("section"));
     tripContent.append(content);
   }
+}
+document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click",()=>setView(button.dataset.view)));
+document.querySelectorAll("[data-stage]").forEach(button => button.addEventListener("click",()=>setStage(button.dataset.stage)));
+document.querySelectorAll("[data-continue]").forEach(button => button.addEventListener("click", () => {
+  const kind = button.dataset.continue;
+  if (isFace(progress[kind])) continueTrip(kind, progress[kind]);
+}));
+tripStation.addEventListener("change", () => {
+  progress.station = tripStation.value;
+  progress.shop = null;
+  showStation(); renderProgress(); saveProgress();
 });
 document.querySelector("#restart-trip").addEventListener("click", () => {
-  document.querySelectorAll(".stage-result").forEach(result => result.hidden = true);
+  progress = freshProgress();
   tripStation.value = "";
-  tripStation.dispatchEvent(new Event("change"));
-  setStage("direction");
+  showStation(); setView("journey"); setStage("direction");
 });
+tripStation.value = progress.station;
+showStation();
+setView(progress.view);
+setStage(progress.stage);
