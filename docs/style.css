@@ -96,3 +96,6 @@ body:has(#dice-dialog[open]) { overflow: hidden; }
   .journey-roll span, .journey-roll small { font-size: 11px; }
   .station-content .photo img { max-height: 240px; }
 }
+.bowl-art { width: min(100%, 320px); margin: 0 auto; }
+.bowl-art [hidden] { display: none !important; }
+#dice-scene canvas { width: 100%; height: auto; display: block; margin: 10px 0; border-radius: 10px; }

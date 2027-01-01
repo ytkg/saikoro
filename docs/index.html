@@ -105,6 +105,9 @@ body:has(#dice-dialog[open]) { overflow: hidden; }
   .journey-roll span, .journey-roll small { font-size: 11px; }
   .station-content .photo img { max-height: 240px; }
 }
+.bowl-art { width: min(100%, 320px); margin: 0 auto; }
+.bowl-art [hidden] { display: none !important; }
+#dice-scene canvas { width: 100%; height: auto; display: block; margin: 10px 0; border-radius: 10px; }
 
 </style>
 </head>
@@ -290,120 +293,116 @@ body:has(#dice-dialog[open]) { overflow: hidden; }
 <div class="dice-dialog-head"><h2 id="dice-title">サイコロ</h2><button type="button" id="close-dialog" aria-label="閉じる" autofocus>×</button></div>
 <p id="dice-rule" class="dice-rule"></p>
 <div class="bowl-art" aria-hidden="true">
-<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+<div id="dice-scene" hidden></div>
+<svg id="dice-fallback" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<linearGradient id="ceramic" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9f8ef"/><stop offset=".48" stop-color="#d6ddd4"/><stop offset="1" stop-color="#9caea7"/></linearGradient>
-<radialGradient id="inside" cx=".5" cy=".08" r=".9"><stop stop-color="#eef1e9"/><stop offset=".62" stop-color="#b9c7bc"/><stop offset="1" stop-color="#e9ece3"/></radialGradient>
-<linearGradient id="die-front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#dddacf"/></linearGradient>
-<filter id="soft-shadow" x="-.4" y="-.6" width="1.8" height="2.2"><feGaussianBlur stdDeviation="5"/></filter>
+<radialGradient id="ceramic" cx=".38" cy=".30" r=".76"><stop stop-color="#fdf9ed"/><stop offset=".65" stop-color="#dcd1bc"/><stop offset=".80" stop-color="#adaba0"/><stop offset=".91" stop-color="#fef8ea"/><stop offset="1" stop-color="#b7b7a9"/></radialGradient>
+<radialGradient id="inside"><stop stop-color="#e7e0d1"/><stop offset=".68" stop-color="#e2d9c8"/><stop offset="1" stop-color="#b7b5a9"/></radialGradient>
+<linearGradient id="die-front"><stop stop-color="#fffdf0"/><stop offset="1" stop-color="#e3ded0"/></linearGradient>
+<filter id="soft-shadow" x="-.4" y="-.4" width="1.8" height="1.8"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
-<ellipse cx="170" cy="205" rx="126" ry="12" fill="#203831" opacity=".2" filter="url(#soft-shadow)"/>
-<path d="M20 95 C21 163 84 205 170 205 C256 205 319 163 320 95 Z" fill="url(#ceramic)" stroke="#a7b7ad" stroke-width="1.5"/>
-<ellipse cx="170" cy="94" rx="150" ry="65" fill="#fffdf4" stroke="#b0c1b7" stroke-width="1.2"/>
-<ellipse cx="170" cy="96" rx="139" ry="55" fill="url(#inside)" stroke="#d3ddd3" stroke-width="2"/>
-<ellipse cx="170" cy="138" rx="43" ry="11" fill="#213831" opacity=".2" filter="url(#soft-shadow)"/>
+<circle cx="172" cy="180" r="153" fill="#3d382d" opacity=".24" filter="url(#soft-shadow)"/>
+<circle cx="170" cy="169" r="152" fill="url(#ceramic)" stroke="#b2a99a" stroke-width="1"/>
+<circle cx="170" cy="169" r="136" fill="url(#inside)" stroke="#e7dfcd" stroke-width="4"/>
 <g id="dice-cube">
-<path d="M137 81 L156 66 Q158 64 162 64 L210 64 Q214 64 215 69 L199 84 Z" fill="#fffdf5" stroke="#d4d2c7" stroke-width="1.2"/>
-<path d="M199 84 L215 69 L215 118 Q215 122 211 125 L199 138 Z" fill="#cbc8ba" stroke="#bab9ad" stroke-width="1.2"/>
-<rect x="136" y="80" width="64" height="62" rx="9" fill="url(#die-front)" stroke="#cbc8bb" stroke-width="1.3"/>
-<ellipse data-top-pip="0" cx="154.8" cy="77.5" rx="3" ry="1.4"/>
-<ellipse data-top-pip="1" cx="189.5" cy="77.5" rx="3" ry="1.4"/>
-<ellipse data-top-pip="2" cx="160.1" cy="73.0" rx="3" ry="1.4"/>
-<ellipse data-top-pip="3" cx="194.9" cy="73.0" rx="3" ry="1.4"/>
-<ellipse data-top-pip="4" cx="165.5" cy="68.5" rx="3" ry="1.4"/>
-<ellipse data-top-pip="5" cx="200.2" cy="68.5" rx="3" ry="1.4"/>
-<ellipse data-top-pip="6" cx="177.5" cy="73.0" rx="3" ry="1.4"/>
-<ellipse data-side-pip="0" cx="202.5" cy="92.6" rx="1.4" ry="3.3"/>
-<ellipse data-side-pip="1" cx="211.5" cy="84.2" rx="1.4" ry="3.3"/>
-<ellipse data-side-pip="2" cx="202.5" cy="107.7" rx="1.4" ry="3.3"/>
-<ellipse data-side-pip="3" cx="211.5" cy="99.3" rx="1.4" ry="3.3"/>
-<ellipse data-side-pip="4" cx="202.5" cy="122.8" rx="1.4" ry="3.3"/>
-<ellipse data-side-pip="5" cx="211.5" cy="114.4" rx="1.4" ry="3.3"/>
-<ellipse data-side-pip="6" cx="207.0" cy="103.5" rx="1.4" ry="3.3"/>
-<circle data-pip="0" cx="150" cy="94" r="5"/>
-<circle data-pip="1" cx="186" cy="94" r="5"/>
-<circle data-pip="2" cx="150" cy="111" r="5"/>
-<circle data-pip="3" cx="186" cy="111" r="5"/>
-<circle data-pip="4" cx="150" cy="128" r="5"/>
-<circle data-pip="5" cx="186" cy="128" r="5"/>
-<circle data-pip="6" cx="168" cy="111" r="6"/>
+<rect x="140" y="142" width="70" height="70" rx="11" fill="#5a5144" opacity=".32" filter="url(#soft-shadow)" transform="translate(4 5)"/>
+<rect x="136" y="136" width="70" height="70" rx="10" fill="url(#die-front)" stroke="#c9c3b4" stroke-width="1.3"/>
+<circle data-pip="0" cx="151" cy="151" r="5.3"/>
+<circle data-pip="1" cx="191" cy="151" r="5.3"/>
+<circle data-pip="2" cx="151" cy="171" r="5.3"/>
+<circle data-pip="3" cx="191" cy="171" r="5.3"/>
+<circle data-pip="4" cx="151" cy="191" r="5.3"/>
+<circle data-pip="5" cx="191" cy="191" r="5.3"/>
+<circle data-pip="6" cx="171" cy="171" r="7"/>
 </g>
-<path d="M20 95 C20 131 87 159 170 159 C253 159 320 131 320 95 C312 134 253 153 170 153 C87 153 28 134 20 95Z" fill="#fafbf2" opacity=".9"/>
 </svg></div>
 <p id="dice-result" class="dice-result" aria-live="polite">サイコロを振っています…</p>
 <button type="button" id="reroll">もう一度振る</button>
 </dialog></main>
 <footer class="site-footer wrap">掲載情報の確認日：2027年1月1日。営業日・料金は訪問前に確認してください。</footer>
 <script>
+const physicsURL = "./dice-physics.js?v=33f98115b08a";
 const dialog = document.querySelector("#dice-dialog");
 const title = document.querySelector("#dice-title");
 const rule = document.querySelector("#dice-rule");
 const result = document.querySelector("#dice-result");
 const reroll = document.querySelector("#reroll");
 const cube = document.querySelector("#dice-cube");
+const fallback = document.querySelector("#dice-fallback");
+const scene = document.querySelector("#dice-scene");
 const pips = [...document.querySelectorAll("[data-pip]")];
-const topPips = [...document.querySelectorAll("[data-top-pip]")];
-const sidePips = [...document.querySelectorAll("[data-side-pip]")];
 const faces = [[6], [0, 5], [0, 6, 5], [0, 1, 4, 5], [0, 1, 4, 5, 6], [0, 1, 2, 3, 4, 5]];
-let mode;
-let shops = [];
-let timer;
-let ticker;
-
-const adjacentFaces = [[2,3], [3,1], [1,2], [1,5], [4,1], [2,4]];
-function paintFace(points, number) {
-  points.forEach((pip, i) => {
+let mode, shops = [], physics, timer, ticker, run = 0;
+function showFace(number) {
+  pips.forEach((pip, i) => {
     pip.setAttribute("visibility", faces[number - 1].includes(i) ? "visible" : "hidden");
     pip.setAttribute("fill", number === 1 ? "#b83c32" : "#31382e");
   });
 }
-function showFace(number) {
-  paintFace(pips, number);
-  paintFace(topPips, adjacentFaces[number - 1][0]);
-  paintFace(sidePips, adjacentFaces[number - 1][1]);
-}
-
 function randomFace() { return 1 + Math.floor(Math.random() * 6); }
-function stopAnimation() {
-  clearTimeout(timer);
-  clearInterval(ticker);
+function cancel() {
+  ++run;
+  clearTimeout(timer); clearInterval(ticker);
   cube.classList.remove("rolling");
+  physics?.cancel();
 }
-
-function roll() {
-  stopAnimation();
-  reroll.disabled = true;
-  result.textContent = "サイコロを振っています…";
-  shops.forEach(shop => shop.classList.remove("selected"));
-  const face = randomFace();
-  const finish = () => {
-    stopAnimation();
-    showFace(face);
-    let choice;
-    if (mode === "direction") choice = face % 2 ? "上り（西武新宿方面）" : "下り（本川越方面）";
-    else if (mode === "stop") choice = face % 2 ? "この駅で降りる" : "この駅は通過";
-    else {
-      shops[face - 1].classList.add("selected");
-      choice = shops[face - 1].querySelector("h3").textContent;
-    }
-    result.textContent = face + " の目　" + choice;
-    reroll.disabled = false;
+function finish(face) {
+  let choice;
+  if (mode === "direction") choice = face % 2 ? "上り（西武新宿方面）" : "下り（本川越方面）";
+  else if (mode === "stop") choice = face % 2 ? "この駅で降りる" : "この駅は通過";
+  else {
+    shops[face - 1].classList.add("selected");
+    choice = shops[face - 1].querySelector("h3").textContent;
+  }
+  result.textContent = face + " の目　" + choice;
+  reroll.disabled = false;
+}
+function fallbackRoll(token, reduced) {
+  scene.hidden=true; fallback.removeAttribute("hidden");
+  const face=randomFace();
+  const done=()=>{
+    if(token!==run) return;
+    clearInterval(ticker);
+    cube.classList.remove("rolling");
+    showFace(face);finish(face);
   };
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finish(); return; }
-  cube.classList.add("rolling");
-  showFace(randomFace());
-  ticker = setInterval(() => showFace(randomFace()), 95);
-  timer = setTimeout(finish, 760);
+  if(reduced){done();return}
+  cube.classList.add("rolling");showFace(randomFace());
+  ticker=setInterval(()=>showFace(randomFace()),95);
+  timer=setTimeout(done,760);
 }
-
+async function roll() {
+  cancel();
+  const token=run;
+  reroll.disabled=true;
+  result.textContent="サイコロを振っています…";
+  shops.forEach(shop=>shop.classList.remove("selected"));
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced) {fallbackRoll(token,true);return}
+  try {
+    if (!physics) {
+      const {createDiceRoller}=await import(physicsURL);
+      if(token!==run)return;
+      scene.hidden=false;
+      physics=createDiceRoller(scene);
+    }
+    if(token!==run)return;
+    fallback.setAttribute("hidden","");scene.hidden=false;
+    const face=await physics.roll();
+    if(token===run && face) finish(face);
+  } catch (error) {
+    console.warn("3D dice unavailable", error);
+    // WebGLやモジュールが使えない端末でも全ルールを利用できる。
+    if(token===run) fallbackRoll(token,false);
+  }
+}
 document.querySelectorAll(".roll").forEach(button => {
   button.addEventListener("click", () => {
     mode = button.dataset.mode;
     shops = mode === "shop" ? [...button.closest(".station-card").querySelectorAll(".shop")] : [];
     title.textContent = mode === "direction" ? "上り・下りを決める" : mode === "stop" ? "降りる・通過を決める" : button.dataset.station + "駅で飲む店を決める";
     rule.textContent = mode === "direction" ? "奇数：上り　偶数：下り" : mode === "stop" ? "奇数：降りる　偶数：通過" : "出た目の番号の飲み屋へ";
-    dialog.showModal();
-    roll();
+    dialog.showModal(); roll();
   });
 });
 reroll.addEventListener("click", roll);
@@ -413,7 +412,7 @@ dialog.addEventListener("click", event => {
   const r = dialog.getBoundingClientRect();
   if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
 });
-dialog.addEventListener("close", stopAnimation);
+dialog.addEventListener("close", cancel);
 
 </script>
 </body>

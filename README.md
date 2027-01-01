@@ -7,3 +7,5 @@
 - ローカル確認: `python3 -m http.server 8000 --directory docs`
 
 写真は Wikimedia Commons の公開ライセンス画像。原典、撮影者、ライセンスは各駅のページとデータに記載。
+
+3Dサイコロは Three.js（MIT）と cannon-es（MIT）を使用しています。依存を更新した場合は `npm ci`、`npm run build` で再ビルド。WebGL非対応端末と動きの軽減設定では2D表示へ切り替わります。
