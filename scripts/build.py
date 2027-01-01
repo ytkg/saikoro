@@ -29,7 +29,8 @@ def page(title, body):
 </head>
 <body>
 <header class="site-header"><div class="wrap"><a href="index.html" class="brand"><span class="brand-die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>サイコロ途中下車の旅</a><span class="line-label" aria-label="西武新宿線"><span class="mini-ss">SS</span> <span>西武新宿線</span></span></div></header>
-<main class="wrap">{body}</main>
+<main class="wrap app-main">{body}</main>
+<nav class="app-nav" aria-label="メインメニュー"><button type="button" data-view="journey" aria-current="page"><span aria-hidden="true">⚄</span>旅をする</button><button type="button" data-view="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16m16-16v16M4 7h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="7" r="3" fill="currentColor"/><circle cx="12" cy="17" r="3" fill="currentColor"/></svg>駅・お店ガイド</button></nav>
 <footer class="site-footer wrap">掲載情報の確認日：2027年1月1日。営業日・料金は訪問前に確認してください。<br>駅写真の出典・ライセンスは各駅の詳細内に掲載しています。</footer>
 <script>
 const physicsURL = "./dice-physics.js?v={physics_version}";
@@ -44,7 +45,7 @@ for i, s in enumerate(STATIONS, 1):
     photo = s["photo"]
     station = esc(s["name"])
     cards = "".join(f'<li class="shop"><span class="die face-{j}" aria-label="サイコロの目 {j}">{"".join("<i></i>" for _ in range(j))}</span><div><h3>{esc(p["name"])}</h3><p>{esc(p["detail"])}</p></div></li>' for j,p in enumerate(s["pubs"],1))
-    links.append(f"""<li data-station-search="{station}駅 SS{i:02d} {i:02d}"><details class="station-card" name="station">
+    links.append(f"""<li data-station-id="{s['id']}" data-station-search="{station}駅 SS{i:02d} {i:02d}"><details class="station-card" name="station">
 <summary class="station"><span class="station-code">SS <strong>{i:02d}</strong></span><span class="station-name">{station}<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/{s['id']}.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/{s['id']}.jpg" alt="{station}駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：{esc(photo['author'])} / <a href="{esc(photo['licenseUrl'])}">{esc(photo['license'])}</a> · <a href="{esc(photo['source'])}">原典</a>（縮小・撮影時の外観）</figcaption></figure>
@@ -82,9 +83,39 @@ train = """<svg viewBox="0 0 260 206" role="presentation" aria-hidden="true" cla
 direction_icon = """<svg viewBox="0 0 80 80" aria-hidden="true" class="action-art"><circle cx="40" cy="40" r="38" fill="#fff" opacity=".55"/><path d="M14 30h49l-12-12M66 50H17l12 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="30" r="4" fill="#ff8f74"/><circle cx="57" cy="50" r="4" fill="#ff8f74"/></svg>"""
 stop_icon = """<svg viewBox="0 0 80 80" aria-hidden="true" class="action-art"><circle cx="40" cy="40" r="38" fill="#fff" opacity=".53"/><rect x="17" y="15" width="45" height="50" rx="8" fill="#fff9ea" stroke="currentColor" stroke-width="3"/><path d="M39.5 18v44M22 37h13M45 37h12" fill="none" stroke="currentColor" stroke-width="3"/><rect x="23" y="22" width="11" height="12" rx="2" fill="#f6a993"/><rect x="45" y="22" width="11" height="12" rx="2" fill="#f6a993"/><path d="m24 53-10 0 5-5m-5 5 5 5m37-5 10 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>"""
 
-home = f"""<section class="hero" aria-labelledby="route-title"><div class="hero-copy"><p class="eyebrow"><span class="route-pill">SS</span> SEIBU SHINJUKU LINE</p><h1 id="route-title">次の駅は、<br>サイコロ次第。</h1><p class="hero-sub">西武新宿線を、気ままに飲み歩く。</p></div>{train}<div class="hero-bottom"><div class="route-strip"><span>西武新宿</span><span class="route-rail" aria-hidden="true"></span><span>本川越</span></div><div class="stats"><span><b>29</b> 駅</span><span><b>174</b> 軒</span></div></div></section>
-<section class="journey" aria-labelledby="journey-title"><div class="section-head"><div><p class="section-kicker">LET'S PLAY</p><h2 id="journey-title">旅のサイコロ</h2></div><span class="step-note">その場で運試し</span></div><div class="journey-actions"><button class="roll journey-roll direction" type="button" data-mode="direction"><span class="step-label"><span class="step-number">01</span> 乗る前に</span>{direction_icon}<strong>上り・下り</strong><small>奇数：上り / 偶数：下り</small><span class="roll-cta">振る <span aria-hidden="true">↗</span></span></button><button class="roll journey-roll stop" type="button" data-mode="stop"><span class="step-label"><span class="step-number">02</span> 乗車中に</span>{stop_icon}<strong>降りる・通過</strong><small>奇数：降りる / 偶数：通過</small><span class="roll-cta">振る <span aria-hidden="true">↗</span></span></button></div><p class="journey-guide"><b>03</b> 降りた駅を開いて、次の一杯を決めよう。</p></section>
-<section aria-labelledby="station-list"><div class="section-head station-section"><div><p class="section-kicker">STATION GUIDE</p><h2 id="station-list">どの駅で降りる？</h2></div><span id="station-count" aria-live="polite">29駅</span></div><label class="search-row"><svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="station-search" type="search" autocomplete="off" placeholder="駅名・駅番号で検索" aria-label="駅名・駅番号で検索"></label><p id="station-empty" hidden>該当する駅がありません。</p><ol class="stations">{''.join(links)}</ol></section>"""
+station_options = "".join(f'<option value="{s["id"]}">SS{i:02d}　{esc(s["name"])}駅</option>' for i,s in enumerate(STATIONS,1))
+home = f"""<section id="journey-view" class="view journey-view" aria-labelledby="journey-title">
+<div class="journey-heading"><div><p class="section-kicker">SAIKORO TRIP / SS LINE</p><h1 id="journey-title">運まかせの旅。</h1><p>次の行き先は、サイコロに聞こう。</p></div><span class="route-tag">全29駅<br><b>174軒</b></span></div>
+<div class="stage-nav" aria-label="旅のステップ">
+<button type="button" data-stage="direction" aria-pressed="true"><span class="stage-num">1</span><span>乗る前</span></button><span aria-hidden="true" class="stage-link"></span>
+<button type="button" data-stage="stop" aria-pressed="false"><span class="stage-num">2</span><span>乗車中</span></button><span aria-hidden="true" class="stage-link"></span>
+<button type="button" data-stage="shop" aria-pressed="false"><span class="stage-num">3</span><span>途中下車</span></button>
+</div>
+<div class="journey-layout">
+<div class="game-panel">
+<section class="stage-panel direction-panel" data-panel="direction">
+<p class="panel-step"><span>STEP 01</span> 電車に乗る前</p><h2>どっちに<br>向かう？</h2><div class="panel-visual">{train}</div>
+<div class="choice-rules"><div class="choice"><span class="parity">奇数</span><strong>上り</strong><small>西武新宿方面</small></div><div class="choice"><span class="parity">偶数</span><strong>下り</strong><small>本川越方面</small></div></div>
+<button type="button" class="roll big-roll" data-mode="direction"><span class="button-dice" aria-hidden="true">⚄</span> サイコロを振る <span class="go-arrow">↗</span></button>
+<p class="stage-result" data-stage-result="direction" hidden></p>
+</section>
+<section class="stage-panel stop-panel" data-panel="stop" hidden>
+<p class="panel-step"><span>STEP 02</span> 駅が近づいたら</p><h2>この駅で<br>降りる？</h2><div class="panel-visual stop-visual"><svg viewBox="0 0 230 190" aria-hidden="true"><circle cx="115" cy="95" r="81" fill="#f6dc55"/><path d="M20 162H210" stroke="#242142" stroke-width="4" stroke-linecap="round"/><rect x="55" y="24" width="120" height="137" rx="17" fill="#fcf7ee" stroke="#242142" stroke-width="4"/><rect x="65" y="38" width="47" height="103" rx="7" fill="#ded9f8" stroke="#242142" stroke-width="3"/><rect x="118" y="38" width="47" height="103" rx="7" fill="#ded9f8" stroke="#242142" stroke-width="3"/><path d="M74 91h28m26 0h28" stroke="#242142" stroke-width="4" stroke-linecap="round"/><path d="M25 110H4l9-9m-9 9 9 9M205 110h21l-9-9m9 9-9 9" stroke="#242142" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(157 10) rotate(14 27 27)"><rect x="0" y="0" width="54" height="54" rx="10" fill="#fff9ea" stroke="#242142" stroke-width="3"/><g fill="#242142"><circle cx="15" cy="15" r="4"/><circle cx="39" cy="39" r="4"/><circle cx="27" cy="27" r="4"/></g></g></svg></div>
+<div class="choice-rules"><div class="choice"><span class="parity">奇数</span><strong>降りる</strong><small>ちょっと寄り道</small></div><div class="choice"><span class="parity">偶数</span><strong>通過</strong><small>次の駅へ</small></div></div>
+<button type="button" class="roll big-roll" data-mode="stop"><span class="button-dice" aria-hidden="true">⚄</span> サイコロを振る <span class="go-arrow">↗</span></button>
+<p class="stage-result" data-stage-result="stop" hidden></p>
+</section>
+<section class="stage-panel shop-panel" data-panel="shop" hidden>
+<p class="panel-step"><span>STEP 03</span> 降りた駅で</p><h2>どの店で<br>飲もう？</h2><div class="panel-visual pub-visual"><svg viewBox="0 0 230 190" aria-hidden="true"><circle cx="115" cy="92" r="77" fill="#f9df8e"/><path d="M49 59h132v105H49z" fill="#f9f2e6" stroke="#242142" stroke-width="4" stroke-linejoin="round"/><path d="M43 58l17-25h110l17 25z" fill="#e8765e" stroke="#242142" stroke-width="4" stroke-linejoin="round"/><path d="M48 64h134v40H48z" fill="#343f83" stroke="#242142" stroke-width="3"/><path d="M93 104V64m44 40V64" stroke="#f9f2e6" stroke-width="3"/><circle cx="115" cy="84" r="11" fill="#f9df8e"/><path d="M98 164v-50h34v50" stroke="#242142" stroke-width="3" fill="#ded9f8"/><ellipse cx="55" cy="112" rx="14" ry="22" fill="#f08368" stroke="#242142" stroke-width="2"/><path d="M45 108h20m-20 8h20" stroke="#f9f2e6" stroke-width="2"/><g transform="translate(162 9) rotate(14 26 26)"><rect x="0" y="0" width="52" height="52" rx="10" fill="#fff9ea" stroke="#242142" stroke-width="3"/><g fill="#242142"><circle cx="14" cy="14" r="4"/><circle cx="38" cy="14" r="4"/><circle cx="14" cy="26" r="4"/><circle cx="38" cy="26" r="4"/><circle cx="14" cy="38" r="4"/><circle cx="38" cy="38" r="4"/></g></g></svg></div>
+<label class="station-picker"><span>降りた駅を選ぶ</span><select id="trip-station"><option value="">駅を選択してください</option>{station_options}</select></label>
+<div id="trip-station-content" hidden></div>
+<p class="stage-result" data-stage-result="shop" hidden></p>
+<button type="button" id="restart-trip" class="restart" hidden>次の電車に乗る →</button>
+</section>
+</div>
+<aside class="trip-aside"><p class="section-kicker">THE RULES</p><h2>今日のルール</h2><ol><li><b>1</b><div>電車に乗る前<span>上りか下りかを決める</span></div></li><li><b>2</b><div>一駅ずつ運試し<span>奇数なら降りる、偶数なら通過</span></div></li><li><b>3</b><div>降りたら次の一杯<span>6軒のお店をサイコロで選ぶ</span></div></li></ol><p class="aside-line">SS01 西武新宿 <span></span> SS29 本川越</p><button class="text-button" type="button" data-view="guide">全29駅のお店を見る ↗</button></aside>
+</div></section>
+<section id="guide-view" class="view guide-view" hidden aria-labelledby="station-list"><div class="guide-heading"><p class="section-kicker">STATION GUIDE</p><h1 id="station-list">駅・お店ガイド</h1><p>西武新宿線全29駅。駅ごとに6軒のお店から選べます。</p><span id="station-count" aria-live="polite">29駅</span></div><label class="search-row"><svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="station-search" type="search" autocomplete="off" placeholder="駅名・駅番号で検索" aria-label="駅名・駅番号で検索"></label><p id="station-empty" hidden>該当する駅がありません。</p><ol class="stations">{''.join(links)}</ol></section>"""
 
 
 # A single modal is reused for all three dice rolls.
@@ -116,6 +147,7 @@ modal = """<dialog id="dice-dialog" aria-labelledby="dice-title">
 </g>
 </svg></div>
 <p id="dice-result" class="dice-result" aria-live="polite">「振る」を押して決めよう。</p>
+<button type="button" id="next-stage" hidden></button>
 <button type="button" id="reroll">振る</button>
 </dialog>"""
 DOCS.mkdir(exist_ok=True)
