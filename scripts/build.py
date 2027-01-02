@@ -26,7 +26,7 @@ def page(title, body):
 <style>
 {(DOCS / "style.css").read_text()}
 </style>
-<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="shell.css?v=5">
 </head>
 <body>
 <header class="play-header"><a href="./" class="wordmark"><span class="mark">✳</span> きまぐれ旅</a><a class="back-link" href="./">← 遊び一覧</a></header>

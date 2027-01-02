@@ -9,7 +9,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-heigh
 a{color:var(--accent)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #be5817;outline-offset:3px}
 button{font:inherit;cursor:pointer}
-.wrap{width:calc(100% - 40px);max-width:1024px;margin-inline:auto}
+.wrap{width:calc(100% - 2 * var(--site-gutter));max-width:var(--site-width);margin-inline:auto}
 .search-row{display:flex;align-items:center;gap:9px;background:#fffdfa;border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:16px;min-height:48px}
 .search-icon{width:21px;height:21px;flex-shrink:0;color:#656573}
 .search-row:focus-within{outline:2px solid var(--accent)}
@@ -19,7 +19,7 @@ button{font:inherit;cursor:pointer}
 .stations,.shops{list-style:none;padding:0;margin:0}
 .stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .stations>li[hidden]{display:none}
-.station-card{background:var(--card);border:1px solid var(--line);border-radius:19px;box-shadow:0 2px 2px #25244207;overflow:hidden}
+.station-card{background:var(--card);border:1px solid var(--line);border-radius:var(--site-radius);box-shadow:0 2px 0 #e4dfd5;overflow:hidden}
 .station{display:flex;gap:13px;align-items:center;width:100%;padding:10px 12px;min-height:78px;cursor:pointer;list-style:none}
 .station::-webkit-details-marker{display:none}
 .station:hover{background:#eeedfa}
@@ -74,7 +74,7 @@ body:has(#dice-dialog[open]){overflow:hidden}
 #reroll{background:var(--accent);color:white;border:0;border-radius:999px;padding:12px;width:100%;font-weight:800;min-height:48px}
 #reroll:disabled{opacity:.5;cursor:wait}
 @media(max-width:640px){
-  .wrap{width:calc(100% - 28px)}
+
   .stations{grid-template-columns:1fr;gap:9px}
   .station{min-height:71px;gap:10px;padding:8px 10px}
   .station-code{width:37px;height:43px}
@@ -100,14 +100,14 @@ body{background:var(--paper);padding-bottom:88px}
 .journey-heading h1,.guide-heading h1{font-size:clamp(27px,6vw,40px);font-weight:850;letter-spacing:-.065em;line-height:1.2;margin:0}
 .journey-heading p:not(.section-kicker),.guide-heading p:not(.section-kicker){font-size:13px;color:var(--muted);margin:5px 0 0}
 .stage-nav{display:flex;align-items:center;max-width:620px;margin:0 auto 19px;gap:9px}
-.stage-nav button{display:flex;align-items:center;gap:6px;padding:7px 3px;border:0;background:transparent;color:#77758a;font-size:13px;font-weight:750;white-space:nowrap}
+.stage-nav button{display:flex;align-items:center;gap:6px;padding:9px 3px;min-height:44px;border:0;background:transparent;color:#77758a;font-size:13px;font-weight:750;white-space:nowrap}
 .stage-nav button[aria-pressed=true]{color:var(--ink)}
 .stage-num{height:29px;width:29px;display:grid;place-items:center;background:#e2e0ed;border-radius:50%;font-size:14px;font-weight:850}
 .stage-nav button[aria-pressed=true] .stage-num{background:var(--accent);color:white;box-shadow:0 0 0 3px #c9c8f2}
 .stage-link{height:2px;background:#d6d4e5;flex:1;min-width:6px}
 .journey-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,0.8fr);align-items:start;gap:24px}
 .game-panel{min-width:0}
-.stage-panel{position:relative;isolation:isolate;overflow:hidden;background:#394ab2;color:#fff;border-radius:30px;padding:26px;box-shadow:0 6px 0 #293579}
+.stage-panel{position:relative;isolation:isolate;overflow:hidden;background:#394ab2;color:#fff;border-radius:26px;padding:26px;box-shadow:0 6px 0 #293579}
 .stop-panel{background:#e5ad79;color:#292443;box-shadow:0 6px 0 #a66c4e}
 .shop-panel{background:#c1d9ab;color:#23362b;box-shadow:0 6px 0 #829e7b}
 .panel-step{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;margin:0 0 10px}
@@ -127,7 +127,7 @@ body{background:var(--paper);padding-bottom:88px}
 .button-dice{font-size:27px;line-height:1}
 .go-arrow{font-size:21px}
 .stage-result{font-size:13px;font-weight:700;line-height:1.4;margin:16px 0 0;background:#ffffff32;padding:10px 12px;border-radius:11px}
-.trip-aside{background:#fffdfa;border:1px solid #dedde9;border-radius:23px;padding:23px}
+.trip-aside{background:#fffdfa;border:1px solid var(--site-outline);border-radius:var(--site-radius);padding:23px;box-shadow:var(--site-shadow)}
 .trip-aside h2{font-size:24px;letter-spacing:-.05em;margin:0}
 .trip-aside ol{list-style:none;padding:0;margin:20px 0;display:grid;gap:18px}
 .trip-aside li{display:flex;gap:11px;align-items:flex-start;font-size:15px;font-weight:750}
@@ -138,7 +138,7 @@ body{background:var(--paper);padding-bottom:88px}
 .text-button{font-weight:750;border:0;padding:9px 0;color:var(--accent);background:transparent;font-size:13px}
 .app-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:10px max(20px,calc((100vw - 520px)/2)) max(10px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;background:#fffdfaef;backdrop-filter:blur(15px);border-top:1px solid #dedde9}
 .app-nav button{flex:1;max-width:250px;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;border:0;padding:11px 9px;min-height:48px;border-radius:16px;background:transparent;color:#66647c;font-size:14px;font-weight:750}
-.app-nav button[aria-current=page]{background:#e9e7ff;color:#3344a4}
+.app-nav button[aria-current=page]{background:#3d4fba;color:white}
 .app-nav svg{width:22px;height:22px}.app-nav button span{font-size:25px;line-height:1}
 .station-picker{display:grid;gap:7px;margin:0 0 17px;position:relative}
 .station-picker span{font-size:13px;font-weight:800}
