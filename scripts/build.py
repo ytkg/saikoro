@@ -29,7 +29,7 @@ def page(title, body):
 </head>
 <body>
 <header class="site-header"><div class="wrap"><a href="index.html" class="brand"><span class="brand-die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>サイコロ途中下車の旅</a><span class="line-label" aria-label="西武新宿線"><span class="mini-ss">SS</span> <span>西武新宿線</span></span></div></header>
-<main class="wrap app-main">{body}</main>
+<main class="wrap app-main"><a href="index.html" class="text-button" style="display:inline-block;margin-bottom:8px">← 遊び一覧</a>{body}</main>
 <nav class="app-nav" aria-label="メインメニュー"><button type="button" data-view="journey" aria-current="page"><span aria-hidden="true">⚄</span>旅をする</button><button type="button" data-view="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16m16-16v16M4 7h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="7" r="3" fill="currentColor"/><circle cx="12" cy="17" r="3" fill="currentColor"/></svg>駅・お店ガイド</button></nav>
 <footer class="site-footer wrap">掲載情報の確認日：2027年1月1日。営業日・料金は訪問前に確認してください。<br>駅写真の出典・ライセンスは各駅の詳細内に掲載しています。</footer>
 <script>
@@ -152,6 +152,6 @@ modal = """<dialog id="dice-dialog" aria-labelledby="dice-title">
 <button type="button" id="reroll">振る</button>
 </dialog>"""
 DOCS.mkdir(exist_ok=True)
-(DOCS / "index.html").write_text(page("西武新宿線｜サイコロ途中下車の旅", home + modal))
+(DOCS / "train.html").write_text(page("西武新宿線｜サイコロ途中下車の旅", home + modal))
 
 print(f"{len(STATIONS)} stations, {sum(len(s['pubs']) for s in STATIONS)} pubs")
