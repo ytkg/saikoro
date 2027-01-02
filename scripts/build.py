@@ -26,10 +26,11 @@ def page(title, body):
 <style>
 {(DOCS / "style.css").read_text()}
 </style>
+<link rel="stylesheet" href="shell.css">
 </head>
 <body>
-<header class="site-header"><div class="wrap"><a href="index.html" class="brand"><span class="brand-die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>サイコロ途中下車の旅</a><span class="line-label" aria-label="西武新宿線"><span class="mini-ss">SS</span> <span>西武新宿線</span></span></div></header>
-<main class="wrap app-main"><a href="index.html" class="text-button" style="display:inline-block;margin-bottom:8px">← 遊び一覧</a>{body}</main>
+<header class="play-header"><a href="./" class="wordmark"><span class="mark">✳</span> きまぐれ旅</a><a class="back-link" href="./">← 遊び一覧</a></header>
+<main class="wrap app-main">{body}</main>
 <nav class="app-nav" aria-label="メインメニュー"><button type="button" data-view="journey" aria-current="page"><span aria-hidden="true">⚄</span>旅をする</button><button type="button" data-view="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16m16-16v16M4 7h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="7" r="3" fill="currentColor"/><circle cx="12" cy="17" r="3" fill="currentColor"/></svg>駅・お店ガイド</button></nav>
 <footer class="site-footer wrap">掲載情報の確認日：2027年1月1日。営業日・料金は訪問前に確認してください。<br>駅写真の出典・ライセンスは各駅の詳細内に掲載しています。</footer>
 <script>
@@ -85,7 +86,7 @@ stop_icon = """<svg viewBox="0 0 80 80" aria-hidden="true" class="action-art"><c
 
 station_options = "".join(f'<option value="{s["id"]}">SS{i:02d}　{esc(s["name"])}駅</option>' for i,s in enumerate(STATIONS,1))
 home = f"""<section id="journey-view" class="view journey-view" aria-labelledby="journey-title">
-<div class="journey-heading"><div><p class="section-kicker">SAIKORO TRIP / SS LINE</p><h1 id="journey-title">運まかせの旅。</h1><p>次の行き先は、サイコロに聞こう。</p></div><span class="route-tag">全29駅<br><b>174軒</b></span></div>
+<div class="journey-heading game-heading"><div><p class="section-kicker">RAILWAY / 西武新宿線</p><h1 id="journey-title">サイコロ<span>旅。</span></h1><p>次の行き先は、サイコロに聞こう。</p></div><span class="route-tag">全29駅<br><b>174軒</b></span></div>
 <div class="stage-nav" aria-label="旅のステップ">
 <button type="button" data-stage="direction" aria-pressed="true"><span class="stage-num">1</span><span>乗る前</span></button><span aria-hidden="true" class="stage-link"></span>
 <button type="button" data-stage="stop" aria-pressed="false"><span class="stage-num">2</span><span>乗車中</span></button><span aria-hidden="true" class="stage-link"></span>
@@ -116,7 +117,7 @@ home = f"""<section id="journey-view" class="view journey-view" aria-labelledby=
 </div>
 <aside class="trip-aside"><p class="section-kicker">THE RULES</p><h2>今日のルール</h2><ol><li><b>1</b><div>電車に乗る前<span>上りか下りかを決める</span></div></li><li><b>2</b><div>一駅ずつ運試し<span>奇数なら降りる、偶数なら通過</span></div></li><li><b>3</b><div>降りたら次の一杯<span>6軒のお店をサイコロで選ぶ</span></div></li></ol><p class="aside-line">SS01 西武新宿 <span></span> SS29 本川越</p><button class="text-button" type="button" data-view="guide">全29駅のお店を見る ↗</button></aside>
 </div></section>
-<section id="guide-view" class="view guide-view" hidden aria-labelledby="station-list"><div class="guide-heading"><p class="section-kicker">STATION GUIDE</p><h1 id="station-list">駅・お店ガイド</h1><p>西武新宿線全29駅。駅ごとに6軒のお店から選べます。</p><span id="station-count" aria-live="polite">29駅</span></div><label class="search-row"><svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="station-search" type="search" autocomplete="off" placeholder="駅名・駅番号で検索" aria-label="駅名・駅番号で検索"></label><p id="station-empty" hidden>該当する駅がありません。</p><ol class="stations">{''.join(links)}</ol></section>"""
+<section id="guide-view" class="view guide-view" hidden aria-labelledby="station-list"><div class="guide-heading game-heading"><p class="section-kicker">STATION GUIDE</p><h1 id="station-list">駅・お店ガイド</h1><p>西武新宿線全29駅。駅ごとに6軒のお店から選べます。</p><span id="station-count" aria-live="polite">29駅</span></div><label class="search-row"><svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="station-search" type="search" autocomplete="off" placeholder="駅名・駅番号で検索" aria-label="駅名・駅番号で検索"></label><p id="station-empty" hidden>該当する駅がありません。</p><ol class="stations">{''.join(links)}</ol></section>"""
 
 
 # A single modal is reused for all three dice rolls.

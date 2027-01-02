@@ -1,4 +1,4 @@
-import { prompts } from './bingo-prompts.js';
+import { prompts } from './bingo-prompts.js?v=2';
 export const FREE = 12;
 export const lines = [
   ...Array.from({length:5}, (_,r)=>Array.from({length:5},(_,c)=>r*5+c)),
@@ -23,7 +23,7 @@ export function loadCard(raw) {
     const s=JSON.parse(raw);
     const labels=new Set(prompts.map(p=>p.label));
     if(!s || !Array.isArray(s.card) || s.card.length!==25 || new Set(s.card).size!==25 ||
-       s.card[FREE]!=='FREE' || !s.card.every((p,i)=>i===FREE||labels.has(p)) ||
+       s.card[FREE]!=='FREE' || !s.card.every((p,i)=>i===FREE||(typeof p==='string'&&p.length>0&&p.length<=40&&(s.started||labels.has(p)))) ||
        typeof s.started!=='boolean' || !Array.isArray(s.marked) ||
        !s.marked.includes(FREE) || new Set(s.marked).size!==s.marked.length ||
        !s.marked.every(i=>Number.isInteger(i)&&i>=0&&i<25) ||

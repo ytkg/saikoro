@@ -19,14 +19,6 @@ a{color:var(--accent)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #be5817;outline-offset:3px}
 button{font:inherit;cursor:pointer}
 .wrap{width:calc(100% - 40px);max-width:1024px;margin-inline:auto}
-.site-header{background:var(--paper)}
-.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
-.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:800;font-size:clamp(13px,3.5vw,18px);letter-spacing:-.04em}
-.brand-die{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:2px;padding:5px;width:28px;height:28px;border-radius:7px;background:var(--accent);transform:rotate(-10deg);flex-shrink:0;box-shadow:2px 2px 0 #b9bbd8}
-.brand-die i{width:4px;height:4px;place-self:center;background:#fff;border-radius:50%}
-.brand-die i:nth-child(1){grid-area:1/1}.brand-die i:nth-child(2){grid-area:1/3}.brand-die i:nth-child(3){grid-area:2/2}.brand-die i:nth-child(4){grid-area:3/1}.brand-die i:nth-child(5){grid-area:3/3}
-.line-label{display:flex;align-items:center;font-size:11px;font-weight:650;white-space:nowrap;gap:5px}
-.mini-ss{display:grid;place-items:center;background:var(--lemon);border-radius:7px;height:24px;width:27px;font-size:12px;font-weight:850}
 .search-row{display:flex;align-items:center;gap:9px;background:#fffdfa;border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:16px;min-height:48px}
 .search-icon{width:21px;height:21px;flex-shrink:0;color:#656573}
 .search-row:focus-within{outline:2px solid var(--accent)}
@@ -92,7 +84,6 @@ body:has(#dice-dialog[open]){overflow:hidden}
 #reroll:disabled{opacity:.5;cursor:wait}
 @media(max-width:640px){
   .wrap{width:calc(100% - 28px)}
-  .site-header .wrap{min-height:55px}
   .stations{grid-template-columns:1fr;gap:9px}
   .station{min-height:71px;gap:10px;padding:8px 10px}
   .station-code{width:37px;height:43px}
@@ -104,15 +95,13 @@ body:has(#dice-dialog[open]){overflow:hidden}
   #dice-dialog{padding:16px}
 }
 @media(max-width:350px){
-  .line-label>span:last-child{display:none}.brand{font-size:13px}
   .station-thumb{width:60px}
 }
 @media(prefers-reduced-motion:reduce){.chevron{transition:none}}
 
 [hidden]{display:none!important}
-body{background:#f2f1fa;padding-bottom:88px}
-.site-header{background:#f2f1fa;border-bottom:1px solid #dedde9}
-.app-main{padding-top:24px}
+body{background:var(--paper);padding-bottom:88px}
+.app-main{padding-top:15px}
 .route-tag{font-size:11px;line-height:1.35;color:var(--accent);font-weight:700;text-align:center;background:#e2e0ff;padding:7px 11px;border-radius:13px;white-space:nowrap}
 .route-tag b{font-size:18px}
 .journey-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
@@ -176,7 +165,7 @@ body{background:#f2f1fa;padding-bottom:88px}
 .big-roll{background:#f8e584;color:#222442;border-radius:18px;padding:16px 12px}
 .stop-panel .big-roll,.shop-panel .big-roll{background:#292443;color:#fff}
 @media(max-width:640px){
- .app-main{padding-top:18px}.journey-heading{margin-bottom:19px}.journey-heading h1{font-size:30px}
+ .app-main{padding-top:15px}.journey-heading{margin-bottom:19px}.journey-heading h1{font-size:30px}
  .stage-nav{margin-bottom:16px;gap:5px}.stage-nav button{font-size:11px;gap:5px}.stage-num{width:25px;height:25px;font-size:12px}
  .journey-layout{grid-template-columns:1fr;gap:22px}
  .stage-panel{border-radius:24px;padding:20px 18px}.panel-step{font-size:12px;margin-bottom:12px}
@@ -212,11 +201,12 @@ body{background:#f2f1fa;padding-bottom:88px}
 @media(prefers-reduced-motion:reduce){#dice-result.revealed{animation:none}}
 
 </style>
+<link rel="stylesheet" href="shell.css">
 </head>
 <body>
-<header class="site-header"><div class="wrap"><a href="index.html" class="brand"><span class="brand-die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>サイコロ途中下車の旅</a><span class="line-label" aria-label="西武新宿線"><span class="mini-ss">SS</span> <span>西武新宿線</span></span></div></header>
-<main class="wrap app-main"><a href="index.html" class="text-button" style="display:inline-block;margin-bottom:8px">← 遊び一覧</a><section id="journey-view" class="view journey-view" aria-labelledby="journey-title">
-<div class="journey-heading"><div><p class="section-kicker">SAIKORO TRIP / SS LINE</p><h1 id="journey-title">運まかせの旅。</h1><p>次の行き先は、サイコロに聞こう。</p></div><span class="route-tag">全29駅<br><b>174軒</b></span></div>
+<header class="play-header"><a href="./" class="wordmark"><span class="mark">✳</span> きまぐれ旅</a><a class="back-link" href="./">← 遊び一覧</a></header>
+<main class="wrap app-main"><section id="journey-view" class="view journey-view" aria-labelledby="journey-title">
+<div class="journey-heading game-heading"><div><p class="section-kicker">RAILWAY / 西武新宿線</p><h1 id="journey-title">サイコロ<span>旅。</span></h1><p>次の行き先は、サイコロに聞こう。</p></div><span class="route-tag">全29駅<br><b>174軒</b></span></div>
 <div class="stage-nav" aria-label="旅のステップ">
 <button type="button" data-stage="direction" aria-pressed="true"><span class="stage-num">1</span><span>乗る前</span></button><span aria-hidden="true" class="stage-link"></span>
 <button type="button" data-stage="stop" aria-pressed="false"><span class="stage-num">2</span><span>乗車中</span></button><span aria-hidden="true" class="stage-link"></span>
@@ -272,7 +262,7 @@ body{background:#f2f1fa;padding-bottom:88px}
 </div>
 <aside class="trip-aside"><p class="section-kicker">THE RULES</p><h2>今日のルール</h2><ol><li><b>1</b><div>電車に乗る前<span>上りか下りかを決める</span></div></li><li><b>2</b><div>一駅ずつ運試し<span>奇数なら降りる、偶数なら通過</span></div></li><li><b>3</b><div>降りたら次の一杯<span>6軒のお店をサイコロで選ぶ</span></div></li></ol><p class="aside-line">SS01 西武新宿 <span></span> SS29 本川越</p><button class="text-button" type="button" data-view="guide">全29駅のお店を見る ↗</button></aside>
 </div></section>
-<section id="guide-view" class="view guide-view" hidden aria-labelledby="station-list"><div class="guide-heading"><p class="section-kicker">STATION GUIDE</p><h1 id="station-list">駅・お店ガイド</h1><p>西武新宿線全29駅。駅ごとに6軒のお店から選べます。</p><span id="station-count" aria-live="polite">29駅</span></div><label class="search-row"><svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="station-search" type="search" autocomplete="off" placeholder="駅名・駅番号で検索" aria-label="駅名・駅番号で検索"></label><p id="station-empty" hidden>該当する駅がありません。</p><ol class="stations"><li data-station-id="ss01" data-station-search="西武新宿駅 SS01 01"><details class="station-card" name="station">
+<section id="guide-view" class="view guide-view" hidden aria-labelledby="station-list"><div class="guide-heading game-heading"><p class="section-kicker">STATION GUIDE</p><h1 id="station-list">駅・お店ガイド</h1><p>西武新宿線全29駅。駅ごとに6軒のお店から選べます。</p><span id="station-count" aria-live="polite">29駅</span></div><label class="search-row"><svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="station-search" type="search" autocomplete="off" placeholder="駅名・駅番号で検索" aria-label="駅名・駅番号で検索"></label><p id="station-empty" hidden>該当する駅がありません。</p><ol class="stations"><li data-station-id="ss01" data-station-search="西武新宿駅 SS01 01"><details class="station-card" name="station">
 <summary class="station"><span class="station-code">SS <strong>01</strong></span><span class="station-name">西武新宿<small>駅</small><span class="station-meta">飲み屋 6軒</span></span><img class="station-thumb" src="images/ss01.jpg" alt="" decoding="async" loading="lazy"><span class="chevron" aria-hidden="true"></span></summary>
 <div class="station-content">
 <figure class="photo"><img src="images/ss01.jpg" alt="西武新宿駅の駅舎・街並み" decoding="async" loading="lazy"><figcaption>写真：Ibamoto / <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:IBA-Seibu-Shinjuku-sta-202104.jpg">原典</a>（縮小・撮影時の外観）</figcaption></figure>
